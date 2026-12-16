@@ -80,7 +80,7 @@ The catalogue uses GPT-OSS 120B via Groq at input $0.33, cached input $0.17 and 
 
 1. Current cost formula uses standard input and output prices only.
 2. Cache savings are modelled only for Groq GPT-OSS 120B using a user-supplied observed cache-hit rate. Other provider cache write/read semantics are not modelled. Repeated-prefix share alone is not enough to infer cache hits.
-3. Batch savings are calculated only for explicitly supported catalogue models and declared eligible traffic. Request routing remains unmodelled because easy/hard traffic split and fallback rate are not collected. The 20% commitment scenario is an explicit assignment assumption, not a live quote.
+3. Batch savings are calculated only for explicitly supported catalogue models and declared eligible traffic. Routing applies only to the share users explicitly mark as quality-validated for the cheapest tier-1 candidate; it assumes no fallback for that share. The 20% commitment scenario is an explicit assignment assumption, not a live quote.
 4. Google model IDs, price effective dates and context bands need a full audit.
 5. DeepSeek needs a time-aware price schema before it can be added responsibly.
 6. Quality tiers are provisional heuristics, not proof of model equivalence.
