@@ -38,7 +38,8 @@ function sanitizeWorkloads(value) {
     task: w.task,
     quality: w.quality,
     repeated: w.repeated,
-    batch: w.batch
+    batch: w.batch,
+    cacheHitRate: w.cacheHitRate ?? 0
   }));
 }
 
@@ -54,7 +55,8 @@ function validWorkloads(value) {
     Number.isFinite(w.outputTokens) && w.outputTokens >= 0 && w.outputTokens <= 2e6 &&
     tasks.includes(w.task) && qualities.includes(w.quality) &&
     Number.isFinite(w.repeated) && w.repeated >= 0 && w.repeated <= 1 &&
-    Number.isFinite(w.batch) && w.batch >= 0 && w.batch <= 1);
+    Number.isFinite(w.batch) && w.batch >= 0 && w.batch <= 1 &&
+    (w.cacheHitRate === undefined || (Number.isFinite(w.cacheHitRate) && w.cacheHitRate >= 0 && w.cacheHitRate <= 1)));
 }
 
 export default async function handler(req, res) {
