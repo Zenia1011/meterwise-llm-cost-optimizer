@@ -2,7 +2,7 @@ import {useEffect,useMemo,useState} from 'react'; import {models} from './data';
 const fresh=():Workload=>({id:crypto.randomUUID(),provider:'OpenAI',modelId:'gpt-5.6-terra',requests:100000,inputTokens:1200,outputTokens:300,task:'chat',quality:'good',repeated:.3,batch:.2,cacheHitRate:0,routableShare:0});
 const tasks:Task[]=['chat','classification','summarisation','code','rag','agentic'];
 function App(){
- const [lines,setLines]=useState<Workload[]>(()=>{try{const stored=JSON.parse(localStorage.getItem('meterwise-lines')||'null');if(!Array.isArray(stored)||!stored.length)return [fresh()];return stored.map((w:Partial<Workload>)=>({...fresh(),...w,id:typeof w.id==='string'?w.id:crypto.randomUUID(),cacheHitRate:Number.isFinite(w.cacheHitRate)?w.cacheHitRate:0,routableShare:Number.isFinite(w.routableShare)?w.routableShare:0}));}catch{return [fresh()]}});
+ const [lines,setLines]=useState<Workload[]>(()=>{try{const stored=JSON.parse(localStorage.getItem('meterwise-lines')||'null');if(!Array.isArray(stored)||!stored.length)return [fresh()];return stored.map((w:Partial<Workload>)=>({...fresh(),...w,id:typeof w.id==='string'?w.id:crypto.randomUUID(),cacheHitRate:typeof w.cacheHitRate==='number'&&Number.isFinite(w.cacheHitRate)?w.cacheHitRate:0,routableShare:typeof w.routableShare==='number'&&Number.isFinite(w.routableShare)?w.routableShare:0}));}catch{return [fresh()]}});
  const [plain,setPlain]=useState(''); const [notice,setNotice]=useState(''); const [email,setEmail]=useState(''); const [company,setCompany]=useState(''); const [role,setRole]=useState('engineering'); const [spendBand,setSpendBand]=useState('unknown');
  useEffect(()=>localStorage.setItem('meterwise-lines',JSON.stringify(lines)),[lines]);
  useEffect(()=>{
