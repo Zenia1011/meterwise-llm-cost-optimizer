@@ -1,30 +1,40 @@
 # Meterwise — LLM Cost Optimizer
 
-Meterwise is a React + TypeScript prototype for engineers and founders who want to understand their LLM API spend. It captures multiple workload lines and estimates the impact of model selection, prompt caching, batch processing, routing and a hypothetical committed-capacity discount.
+Meterwise is a React + TypeScript prototype that estimates monthly text-token API spend across multiple LLM workloads and compares standard list prices across selected providers.
 
-> **Important prototype disclosure:** this repository is a starter implementation, not a production-ready or fully compliant submission. Catalogue prices and quality tiers are illustrative starting assumptions and must be verified against official sources. AI extraction, persistent backend lead storage, transactional email, dynamic Open Graph images, IP rate limiting and a hosted deployment are not wired up yet. Do not collect real customer emails or rely on the estimates for purchasing decisions until those pieces are implemented and reviewed.
+## Live demo and source
+- **Production demo:** https://meterwise-llm-cost-optimizer.vercel.app/
+- **GitHub:** https://github.com/Zenia1011/meterwise-llm-cost-optimizer
 
-## Screenshots and demo
-- Add at least three genuine screenshots to `docs/screenshots/` before submission.
-- Add a real deployed demo video URL here after recording it: **TODO — record and insert your own demo**.
-- Deployed URL: **TODO — deploy and insert public URL**.
+## What works
+- Multiple workload lines with provider, model, request volume and average input/output tokens.
+- Deterministic monthly token-cost calculation and price-based alternatives.
+- Provisional quality-tier filter (heuristic only; not benchmark validated).
+- Local browser persistence and URL-encoded share payloads.
+- Plain-English draft parser that runs locally; it is not an LLM integration.
+- Zod validation for shared workload payloads.
+- Automated unit tests, TypeScript checks and production build.
 
-## Quick start
-1. Install Node.js 20+.
-2. `npm install`
-3. `npm run dev`
-4. Open the local URL printed by Vite.
-5. Run `npm test`, `npm run typecheck`, and `npm run build`.
+## Important limitations
+- Prices are dated standard text-token list rates checked on 2026-12-16, not a live provider quote or a full invoice estimate. Context-length bands, cached tokens, batch/priority processing, region, modalities, tools and contract terms are not fully modelled.
+- The recommendation tier is a provisional heuristic, not evidence that models are quality-equivalent. Run task-specific evaluations before switching.
+- The calculator estimates model selection only. It does not claim savings from caching, batch processing, routing or committed-use discounts.
+- The free-text intake is deterministic local parsing, not an LLM call.
+- Workloads are stored in browser localStorage. The share URL encodes workload data in the URL; it is not server-side report storage.
+- Email save is demo-only. No email is transmitted or persisted.
+- There is no backend, authentication, live provider billing integration, server-side lead capture, or dynamic price refresh.
 
-## Deploy
-Deploy the Vite project to Vercel, Netlify or Cloudflare Pages with build command `npm run build` and output directory `dist`. No environment variables are required for this local-only prototype. A production version will require server-side `LLM_API_KEY`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`/server secret, `RESEND_API_KEY`, and a server-side daily spend cap; never expose secrets in Vite client variables.
+## Run locally
+1. Install Node.js 20 or later.
+2. Run `npm install`.
+3. Run `npm run dev`.
+4. Run checks: `npm test`, `npm run typecheck`, `npm run build`.
 
-## Decisions
-1. React + TypeScript + Vite: fast iteration and typed domain logic without a server framework overhead for the local prototype.
-2. Deterministic cost engine: arithmetic and recommendation selection stay in code; an LLM should only structure free-text input.
-3. Browser localStorage: makes the form persist across reloads without pretending a database is configured.
-4. Explicit assumptions: batch discount and routing split are labeled assumptions rather than presented as guaranteed provider terms.
-5. No fabricated customer evidence: customer interviews, production pricing verification, screenshots and deployment details remain clearly marked as work the author must complete.
+## Deployment
+The frontend is deployed as a static Vite app on Vercel. Build command: `npm run build`; output directory: `dist`. No secret environment variables are required for the current demo. Never put provider API keys in Vite client-side variables.
 
-## Known limitations / next steps
-See `BUILD_LOG.md` and `ARCHITECTURE.md`. The share URL is a prototype payload encoded in the URL, not a server-persisted report. The plain-English parser is deterministic and intentionally not described as an LLM feature.
+## Architecture and product decisions
+See [ARCHITECTURE.md](ARCHITECTURE.md), [PRICING_SOURCES.md](PRICING_SOURCES.md), [MODEL_TIERS.md](MODEL_TIERS.md), [PROMPTS.md](PROMPTS.md), [TESTS.md](TESTS.md), and [BUILD_LOG.md](BUILD_LOG.md).
+
+## Submission integrity
+Customer interviews, personal retrospective, actual hours worked and day-by-day progress must be completed by the author using genuine evidence. Do not invent quotes, hours, experiments or customer outcomes. Compare the repository with the original assignment brief before submission.
