@@ -13,12 +13,12 @@ Meterwise is a React + TypeScript prototype that estimates monthly text-token AP
 - Local browser persistence plus Supabase-backed share links when configured; shared records whitelist workload fields only.
 - Plain-English intake calls a rate-limited Vercel serverless endpoint for strict structured extraction when OpenAI and Upstash secrets are configured; manual/local fallback remains available.
 - Zod validation for shared workload payloads.
-- 28 automated tests across the cost engine (including task-specific tier filtering), input schemas and serverless API validation, plus TypeScript checks and production build.
+- 29 automated tests across the cost engine (including task-specific tier filtering), input schemas and serverless API validation, plus TypeScript checks and production build.
 
 ## Important limitations
 - Prices are dated standard text-token list rates checked on 2026-12-16, not a live provider quote or a full invoice estimate. Context-length bands, cached tokens, batch/priority processing, region, modalities, tools and contract terms are not fully modelled.
 - The recommendation tier is a provisional heuristic, not evidence that models are quality-equivalent. Run task-specific evaluations before switching.
-- The calculator estimates model selection only. It does not claim savings from caching, batch processing, routing or committed-use discounts.
+- The calculator estimates task-tier model selection, documented batch discounts for supported Claude/Groq models, and a clearly labelled 20% committed-capacity scenario applied sequentially. Prompt caching and request routing remain unmodelled; repeated-prefix share alone is insufficient to estimate cache hits, and routing needs an easy/hard traffic split.
 - AI intake requires the Vercel environment variables below and fails closed to local/manual input if unavailable.
 - Editable workloads are stored in browser localStorage. When Supabase is configured, share links store approved workload/model/volume fields server-side; anyone with the bearer link can view them.
 - Lead submission stores the email, optional company, role, spend band and report URL in a private Supabase table, then sends a confirmation via Resend when configured. Without the required secrets it returns an explicit unavailable message and does not claim success.
@@ -39,7 +39,7 @@ Five explicit trade-offs:
 1. **Serverless backend:** keep the frontend static while isolating LLM extraction, report persistence and lead capture in Vercel functions; external credentials and database setup remain deployment prerequisites.
 2. **Deterministic calculator:** keep pricing arithmetic explainable and testable; do not let an LLM invent costs or savings.
 3. **Manual/local intake fallback:** preserve usability if the LLM provider or rate limiter is unavailable; only configured deployments use server-side structured extraction.
-4. **Conservative savings:** only model-selection savings are calculated. Caching, batch, routing and commitments remain zero until provider terms and input data are represented accurately.
+4. **Sequential savings:** model selection is calculated first, verified batch discounts apply only to the declared eligible share, and the assignment's hypothetical 20% commitment assumption applies to the remainder. Cache and routing savings stay zero without the required usage inputs.
 5. **Provisional quality tiers:** provide a useful shortlist while clearly labelling it unvalidated; do not claim benchmark equivalence.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md), [PRICING_SOURCES.md](PRICING_SOURCES.md), [MODEL_TIERS.md](MODEL_TIERS.md), [PROMPTS.md](PROMPTS.md), [TESTS.md](TESTS.md), and [BUILD_LOG.md](BUILD_LOG.md).
