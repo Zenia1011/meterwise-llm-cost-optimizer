@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useState} from 'react'; import {models} from './data'; import {calculateLine,money} from './engine'; import type {Workload,Task,Quality} from './types'; import {intakeSchema,extractionSchema} from './validate';
+import {useEffect,useMemo,useState} from 'react'; import {models} from './data'; import {calculateLine,money} from './engine'; import type {Workload,Task,Quality} from './types'; import {extractionSchema} from './validate';
 const fresh=():Workload=>({id:crypto.randomUUID(),provider:'OpenAI',modelId:'gpt-5.6-terra',requests:100000,inputTokens:1200,outputTokens:300,task:'chat',quality:'good',repeated:.3,batch:.2});
 const tasks:Task[]=['chat','classification','summarisation','code','rag','agentic'];
 function App(){
