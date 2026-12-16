@@ -57,7 +57,7 @@ function App(){
    const response=await fetch('/api/reports',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({workloads:lines})});
    const result=await response.json();
    if(!response.ok||!result.id){setNotice(result.error||'Report sharing is not configured.');return}
-   const url=new URL(location.href);url.search='';url.searchParams.set('report',result.id);
+   const url=new URL('/api/share',location.origin);url.searchParams.set('report',result.id);
    history.replaceState(null,'',url.toString());
    await navigator.clipboard?.writeText(url.toString());
    setNotice('Private-field-free report link copied. Anyone with the link can view its workload details.');
@@ -74,7 +74,7 @@ function App(){
     reportId=reportData.id;
     const reportUrl=new URL(location.href);reportUrl.search='';reportUrl.searchParams.set('report',String(reportId));history.replaceState(null,'',reportUrl.toString());
    }
-   const reportUrl=new URL(location.href);reportUrl.search='';reportUrl.searchParams.set('report',String(reportId));
+   const reportUrl=new URL('/api/share',location.origin);reportUrl.searchParams.set('report',String(reportId));
    const response=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,company,role,spendBand,reportUrl:reportUrl.toString()})});
    const result=await response.json();
    setNotice(result.message||(result.saved?(result.emailSent?'Report saved and confirmation email sent.':'Report saved; confirmation email was not sent.'):(result.error||'Lead capture is unavailable.')));
