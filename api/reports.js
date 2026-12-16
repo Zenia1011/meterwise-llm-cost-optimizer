@@ -69,10 +69,11 @@ function validWorkloads(value) {
 }
 
 export default async function handler(req, res) {
+  if (req.method !== 'POST' && req.method !== 'GET') return reply(res, 405, { error: 'Method not allowed.' });
+  if (req.method === 'POST' && !bodyWithinLimit(req, 16_000)) return reply(res, 413, { error: 'Report payload is too large.' });
   let db;
   try { db = config(); } catch { return reply(res, 503, { error: 'Report sharing is not configured.' }); }
   if (req.method === 'POST') {
-    if (!bodyWithinLimit(req, 16_000)) return reply(res, 413, { error: 'Report payload is too large.' });
     const body = typeof req.body === 'string' ? (() => { try { return JSON.parse(req.body); } catch { return null; } })() : req.body;
     if (!body || !validWorkloads(body.workloads)) return reply(res, 400, { error: 'Invalid report payload.' });
     try {
