@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 const MAX_TEXT_LENGTH = 4000;
 const MAX_DAILY_CALLS = 100;
 const MAX_IP_DAILY_CALLS = 10;
-const MODEL = "gpt-4o-mini";
+const MODEL = "gpt-5.6-luna";
 
 const outputSchema = {
   type: "object",
