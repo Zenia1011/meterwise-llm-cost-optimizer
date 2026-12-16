@@ -11,10 +11,15 @@
 - Built the initial landing page and workload input experience.
 - Added the deterministic cost-estimation prototype and model comparison presentation.
 - Added the initial project documentation.
+- Added Vercel serverless structured intake with strict extraction validation, rate limiting and manual fallback.
+- Added Supabase-backed report/lead endpoints and Resend confirmation-email integration code; deployment secrets and live service setup remain pending.
+- Expanded the deterministic cost engine with task-specific model tiers, supported batch discounts, measured Groq cache-hit savings, quality-validated routing and a clearly labelled 20% commitment scenario.
+- Added the savings contribution chart, spend alerts, Meterline threshold CTA, backwards-compatible saved-workload migration and comparison tradeoff labels.
+- Reconciled Anthropic rates against its current official rate card and documented provider-specific calculator limitations.
 - Created the public GitHub repository and deployed the frontend to Vercel.
 
 **Validation completed:**
-- `npm test`: passed, 2 test files and 11 tests.
+- GitHub Actions CI: latest verified run passed ESLint, TypeScript, all 33 automated tests and production build. Earlier Day 1 local test count is retained as a historical result.
 - `npm run typecheck`: passed.
 - `npm run build`: passed.
 - Opened the deployed site in an incognito window and confirmed that it loads without a Vercel login.
