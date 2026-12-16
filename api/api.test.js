@@ -55,4 +55,28 @@ describe('serverless API validation and persistence', () => {
     expect(res.statusCode).toBe(400);
     expect(res.body.error).toMatch(/Invalid report link/);
   });
+  it('loads a share report by UUID and returns workload-only data', async () => {
+    vi.stubEnv('SUPABASE_URL', 'https://db.example');
+    vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'test-key');
+    const id = '123e4567-e89b-12d3-a456-426614174000';
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => [{ id, created_at: '2026-12-16T00:00:00.000Z', workloads: [{ provider: 'OpenAI', modelId: 'gpt-4o-mini', requests: 12, inputTokens: 20, outputTokens: 5, task: 'chat', quality: 'good', repeated: 0, batch: 0 }] }] })));
+    const res = responseMock();
+    await reportsHandler({ method: 'GET', query: { id }, headers: {} }, res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body.id).toBe(id);
+    expect(res.body.workloads).toHaveLength(1);
+    expect(res.body).not.toHaveProperty('email');
+    expect(res.headers['Cache-Control']).toBe('no-store');
+  });
+
+  it('rejects malformed report IDs before querying the database', async () => {
+    vi.stubEnv('SUPABASE_URL', 'https://db.example');
+    vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'test-key');
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const res = responseMock();
+    await reportsHandler({ method: 'GET', query: { id: 'not-a-uuid' }, headers: {} }, res);
+    expect(res.statusCode).toBe(400);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
 });
