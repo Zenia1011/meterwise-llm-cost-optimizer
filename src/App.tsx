@@ -53,7 +53,7 @@ function App(){
     const reportData=await reportResponse.json();
     if(!reportResponse.ok||!reportData.id){setNotice(reportData.error||'Could not create a shareable report.');return}
     reportId=reportData.id;
-    const reportUrl=new URL(location.href);reportUrl.search='';reportUrl.searchParams.set('report',reportId);history.replaceState(null,'',reportUrl.toString());
+    const reportUrl=new URL(location.href);reportUrl.search='';reportUrl.searchParams.set('report',String(reportId));history.replaceState(null,'',reportUrl.toString());
    }
    const reportUrl=new URL(location.href);reportUrl.search='';reportUrl.searchParams.set('report',reportId);
    const response=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,company,role,spendBand,reportUrl:reportUrl.toString()})});
