@@ -6,7 +6,7 @@ import type { Workload } from './types';
 const base: Workload = {
   id: 'x',
   provider: 'OpenAI',
-  modelId: 'gpt-4.1',
+  modelId: 'gpt-6.1-terra',
   requests: 100000,
   inputTokens: 1000,
   outputTokens: 200,
