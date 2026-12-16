@@ -1,10 +1,27 @@
-import {useEffect,useMemo,useState} from 'react'; import {models} from './data'; import {calculateLine,money} from './engine'; import type {Workload,Task,Quality} from './types'; import {extractionSchema} from './validate';
+import {useEffect,useMemo,useState} from 'react'; import {models} from './data'; import {calculateLine,money} from './engine'; import type {Workload,Task,Quality} from './types'; import {extractionSchema,intakeSchema} from './validate';
 const fresh=():Workload=>({id:crypto.randomUUID(),provider:'OpenAI',modelId:'gpt-5.6-terra',requests:100000,inputTokens:1200,outputTokens:300,task:'chat',quality:'good',repeated:.3,batch:.2});
 const tasks:Task[]=['chat','classification','summarisation','code','rag','agentic'];
 function App(){
  const [lines,setLines]=useState<Workload[]>(()=>{try{return JSON.parse(localStorage.getItem('meterwise-lines')||'null')||[fresh()]}catch{return [fresh()]}});
  const [plain,setPlain]=useState(''); const [notice,setNotice]=useState(''); const [email,setEmail]=useState(''); const [company,setCompany]=useState(''); const [role,setRole]=useState('engineering'); const [spendBand,setSpendBand]=useState('unknown');
  useEffect(()=>localStorage.setItem('meterwise-lines',JSON.stringify(lines)),[lines]);
+ useEffect(()=>{
+  const reportId=new URLSearchParams(location.search).get('report');
+  if(!reportId)return;
+  if(!/^[0-9a-f-]{36}$/i.test(reportId)){setNotice('This share link is invalid.');return;}
+  let active=true;
+  fetch('/api/reports?id='+encodeURIComponent(reportId)).then(async response=>{
+   const payload=await response.json();
+   if(!response.ok)throw new Error(payload.error||'Could not load this report.');
+   const parsed=intakeSchema.safeParse({workloads:payload.workloads});
+   if(!parsed.success)throw new Error('The saved report contains invalid workload data.');
+   if(active){
+    setLines(parsed.data.workloads.map(w=>({...w,id:crypto.randomUUID(),provider:models.find(m=>m.id===w.modelId)?.provider??w.provider})));
+    setNotice('Shared report loaded. Workload details are editable; no lead contact details are included.');
+   }
+  }).catch(error=>{if(active)setNotice(error instanceof Error?error.message:'Could not load this report.');});
+  return()=>{active=false;};
+ },[]);
  const results=useMemo(()=>lines.map(calculateLine),[lines]);
  const total=results.reduce((s,r)=>s+r.current,0), optimized=results.reduce((s,r)=>s+r.optimized,0), saved=total-optimized;
  function patch(id:string,p:Partial<Workload>){setLines(old=>old.map(x=>x.id===id?{...x,...p}:x))}
