@@ -24,8 +24,16 @@ async function increment(key) {
   return Number(result?.[0]?.result || 0);
 }
 
+function bodyWithinLimit(req, maxBytes) {
+  const declared = Number(req.headers?.['content-length'] || 0);
+  if (Number.isFinite(declared) && declared > maxBytes) return false;
+  try { return Buffer.byteLength(typeof req.body === 'string' ? req.body : JSON.stringify(req.body ?? {}), 'utf8') <= maxBytes; }
+  catch { return false; }
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return reply(res, 405, { error: 'Method not allowed.' });
+  if (!bodyWithinLimit(req, 4_000)) return reply(res, 413, { error: 'Lead payload is too large.' });
   const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, RESEND_FROM_EMAIL } = process.env;
   if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY || !RESEND_API_KEY || !RESEND_FROM_EMAIL) {
     return reply(res, 503, { error: 'Lead capture is not configured. No data was saved.' });
@@ -42,7 +50,7 @@ export default async function handler(req, res) {
       const parsed = new URL(body.reportUrl);
       const allowedHosts = ['meterwise-llm-cost-optimizer.vercel.app', 'localhost'];
       const reportId = parsed.searchParams.get('report');
-      if (!allowedHosts.includes(parsed.hostname) || (parsed.protocol !== 'https:' && parsed.hostname !== 'localhost') || !reportId || !/^[0-9a-f-]{36}$/i.test(reportId)) return reply(res, 400, { error: 'Invalid report link.' });
+      if (!allowedHosts.includes(parsed.hostname) || (parsed.protocol !== 'https:' && !(parsed.protocol === 'http:' && parsed.hostname === 'localhost')) || !reportId || !/^[0-9a-f-]{36}$/i.test(reportId)) return reply(res, 400, { error: 'Invalid report link.' });
       reportUrl = parsed.origin + '/?report=' + encodeURIComponent(reportId);
     } catch { return reply(res, 400, { error: 'Invalid report link.' }); }
   }
