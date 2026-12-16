@@ -21,11 +21,11 @@ Official pricing: https://platform.claude.com/docs/en/about-claude/pricing
 
 | Model/API ID | Input | Output | Cache read/hit | 5-minute cache write |
 |---|---:|---:|---:|---:|
-| Claude Opus 5.5 / `claude-opus-5-5` | $2.00 | $10.00 | $0.20 | $5.00 |
-| Claude Sonnet 5.5 / `claude-sonnet-5-5` | $1.00 | $5.00 | $0.10 | $2.50 |
-| Claude Haiku 4.5 / `claude-haiku-4-5` | $0.50 | $2.50 | $0.10 | $1.25 |
+| Claude Opus 5.5 / `claude-opus-5-5` | $4.00 | $20.00 | $0.20 | $5.00 |
+| Claude Sonnet 5.5 / `claude-sonnet-5-5` | $2.00 | $10.00 | $0.10 | $2.50 |
+| Claude Haiku 5.5 / `claude-haiku-5-5` | $0.10* | $0.50* | $0.01* | $0.125* |
 
-The Sonnet catalogue ID was corrected from the erroneous `claude-sonnet-5` to `claude-sonnet-5-5`. Anthropic's cache pricing depends on write TTL and cache-hit conditions; the calculator does not apply it.
+Claude Haiku 5.5 prices shown with * apply to prompts up to 100K tokens; larger prompts have materially higher rates. Opus 5.5 and Sonnet 5.5 are $4/$20 and $2/$10 respectively. The calculator does not model prompt-length-dependent Haiku pricing, cache write/read, or tool-use token overhead. Anthropic's cache pricing depends on write TTL and cache-hit conditions; the calculator does not apply it.
 
 ## Google Gemini
 
@@ -86,4 +86,4 @@ The catalogue uses GPT-OSS 120B via Groq at input $0.33, cached input $0.17 and 
 6. Quality tiers are provisional heuristics, not proof of model equivalence.
 7. Price changes, contract rates, region, modality, tools and taxes can change actual bills.
 
-**Scope note:** The catalogue now includes OpenAI, Anthropic, Google, Mistral and Groq. It does not yet meet the six-provider target; DeepSeek is intentionally held back until its pricing dimensions can be represented honestly.
+**Scope note:** The catalogue now includes six providers: OpenAI, Anthropic, Google, Mistral, Groq and DeepSeek. DeepSeek estimates use off-peak rates; peak-hour surcharges are not modelled.
