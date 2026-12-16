@@ -1,8 +1,8 @@
 import type {Model} from './types';
 
 // USD list prices per 1M text tokens. Provider snapshots, not quotes.
-// The calculator currently prices standard uncached input/output only;
-// cache rates are reference metadata and are not applied.
+// The calculator uses standard token prices; verified batch/cache discounts
+// are separately represented and only applied when the workload inputs allow it.
 export const models:Model[]=[
   {id:'gpt-5.6-sol',taskTiers:{chat:3,classification:3,summarisation:3,code:3,rag:3,agentic:3},provider:'OpenAI',name:'GPT-5.6 Sol',input:5,output:30,cacheRead:.5,cacheWrite:6.25,tier:3,source:'https://developers.openai.com/api/docs/pricing',tasks:['chat','classification','summarisation','code','rag','agentic']},
   {id:'gpt-5.6-terra',taskTiers:{chat:2,classification:2,summarisation:2,code:2,rag:2,agentic:2},provider:'OpenAI',name:'GPT-5.6 Terra',input:2,output:12,cacheRead:.2,cacheWrite:2.5,tier:2,source:'https://developers.openai.com/api/docs/pricing',tasks:['chat','classification','summarisation','code','rag','agentic']},
