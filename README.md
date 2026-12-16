@@ -22,7 +22,7 @@ Meterwise is a React + TypeScript prototype that estimates monthly text-token AP
 - AI intake requires the Vercel environment variables below and fails closed to local/manual input if unavailable.
 - Workloads are stored in browser localStorage. The share URL encodes workload data in the URL; it is not server-side report storage.
 - Email save is demo-only. No email is transmitted or persisted.
-- Lead capture, email delivery, durable public report storage, authentication, live provider billing integration and dynamic price refresh are not implemented.
+- Lead capture and confirmation email have serverless endpoints and a Supabase schema, but are not active until external services and credentials are configured. Durable public report hosting, authentication, live provider billing integration and dynamic price refresh remain unimplemented.
 
 ## Run locally
 1. Install Node.js 20 or later.
@@ -31,7 +31,7 @@ Meterwise is a React + TypeScript prototype that estimates monthly text-token AP
 4. Run checks: `npm test`, `npm run typecheck`, `npm run build`.
 
 ## Deployment
-The frontend is deployed as a static Vite app on Vercel. Build command: `npm run build`; output directory: `dist`. Configure these server-side Vercel environment variables to enable AI intake: `OPENAI_API_KEY`, `UPSTASH_REDIS_REST_URL`, and `UPSTASH_REDIS_REST_TOKEN`. The endpoint uses a 10-call/IP/day and 100-call/global/day cap, 4,000-character input limit, 700-token output limit and 12-second timeout. Without these variables, intake falls back to the local parser. Never put provider API keys in Vite client-side variables.
+The frontend is deployed as a static Vite app on Vercel. Build command: `npm run build`; output directory: `dist`. Configure these server-side Vercel environment variables to enable AI intake: `OPENAI_API_KEY`, `UPSTASH_REDIS_REST_URL`, and `UPSTASH_REDIS_REST_TOKEN`. Lead storage/email additionally requires `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, and a verified `RESEND_FROM_EMAIL`. Run `supabase/meterwise_leads.sql` in Supabase before enabling lead capture. The service-role key must remain server-side. The endpoint uses a 10-call/IP/day and 100-call/global/day cap, 4,000-character input limit, 700-token output limit and 12-second timeout. Without these variables, intake falls back to the local parser. Never put provider API keys in Vite client-side variables.
 
 ## Architecture and product decisions
 
