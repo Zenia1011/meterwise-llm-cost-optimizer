@@ -16,6 +16,8 @@ export type Model={
   taskTiers?:Partial<Record<Task,number>>;
   /** Verified provider batch discount for this exact model; absent means unsupported/unverified. */
   batchDiscount?:number;
+  /** Verified cache discount on successfully cached input tokens. */
+  cacheDiscount?:number;
 };
 export type Workload={
   id:string;
@@ -28,6 +30,8 @@ export type Workload={
   quality:Quality;
   repeated:number;
   batch:number;
+  /** Observed cache-hit rate among repeated-prefix tokens, from provider usage metrics. */
+  cacheHitRate:number;
 };
 export type Lever={name:string;saved:number;note:string};
 export type LineResult={
