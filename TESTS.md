@@ -4,9 +4,9 @@ Run with `npm install && npm test`.
 
 | File | Coverage |
 |---|---|
-| `src/engine.test.ts` | Baseline cost positive; optimized estimate not above baseline; zero-cache behavior; zero-batch behavior; zero-volume routing; repeated-input bounds; lever reconciliation/no double counting; top-three option limit. |
-| `src/validate.test.ts` | Valid structured workload accepted; negative volume rejected; unsupported task enum rejected; unknown model-output fields rejected; more than ten lines rejected; non-finite numbers rejected; valid JSON parsed and schema-validated; malformed JSON fails closed. |
+| `src/engine.test.ts` | Baseline cost positive; optimized estimate not above baseline; zero-cache behavior; zero-batch behavior; zero-routing savings; zero committed-use savings; zero-volume handling; top-three option limit; task-fit filtering. |
+| `src/validate.test.ts` | Valid workload accepted; negative volume, invalid task, unknown fields, >10 lines and non-finite values rejected; JSON parsing and malformed JSON; nullable AI extraction; ratio, confidence and task constraints. |
 
-There are **16 automated tests** across these two files (8 cost-engine tests and 8 structured-intake validation tests).
+There are **20 automated tests** across the cost engine and structured-input schemas. The validation suite tests both complete workload objects and nullable AI extraction drafts.
 
-The intake tests exercise the same strict Zod contract intended for untrusted model output, including JSON parsing failure. They do **not** constitute a live provider integration test: the application still has no server-side LLM endpoint or provider credentials. CI runs lint, type-check, tests and production build. A green CI run verifies repository checks, not external service integrations or the accuracy of provider pricing.
+These are schema/unit tests, not a live OpenAI or Upstash integration test. The serverless endpoint requires deployment secrets and durable Redis configuration; its external provider behavior must be smoke-tested after those are configured. CI runs lint, type-check, tests and production build. A green CI run does not verify external service credentials, provider pricing or real model quality.
