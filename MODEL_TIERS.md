@@ -12,7 +12,7 @@
 
 | Task | Tier 3 candidates | Tier 2 candidates | Tier 1 candidates | Required validation |
 |---|---|---|---|---|
-| Chat | GPT-5.6 Sol; Claude Opus 5.5; Mistral Large 4 | GPT-5.6 Terra; Claude Sonnet 5.5; Gemini 3.5 Flash; Mistral Small 4; GPT-OSS 120B on Groq; DeepSeek V4 Pro | GPT-5.6 Luna; DeepSeek V4.1 Flash; Gemini Flash-Lite; Ministral 3 3B; DeepSeek V4.1 Flash | Pairwise preference and factuality on representative prompts; latency and refusal checks |
+| Chat | GPT-5.6 Sol; Claude Opus 5.5; Mistral Large 4 | GPT-5.6 Terra; Claude Sonnet 5.5; Gemini 3.5 Flash; Mistral Small 4; GPT-OSS 120B on Groq; GPT-OSS 20B on Groq (economy); DeepSeek V4 Pro | GPT-5.6 Luna; DeepSeek V4.1 Flash; Gemini Flash-Lite; Ministral 3 3B; DeepSeek V4.1 Flash; GPT-OSS 20B on Groq | Pairwise preference and factuality on representative prompts; latency and refusal checks |
 | Classification / extraction | GPT-5.6 Sol; Claude Sonnet 5.5 | GPT-5.6 Terra; Claude Haiku 5.5; Mistral Small 4; Gemini 3.5 Flash | GPT-5.6 Luna; Gemini Flash-Lite; Ministral 3 3B | Precision, recall, exact schema validity, abstention and false-positive cost |
 | Summarisation | GPT-5.6 Sol; Claude Opus 5.5 | GPT-5.6 Terra; Claude Sonnet 5.5; Gemini 3.5 Flash; Mistral Small 4 | Gemini Flash-Lite; Ministral 3 3B | Coverage, factual consistency, citation/attribution preservation and length |
 | Code generation | GPT-5.6 Sol; Claude Opus 5.5; Claude Sonnet 5.5; Mistral Large 4 | GPT-5.6 Terra; GPT-OSS 120B on Groq; Mistral Small 4 | No default tier-1 recommendation | Run unit/integration tests and a task-specific coding benchmark; security review |
