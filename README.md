@@ -39,7 +39,7 @@ Five explicit trade-offs:
 1. **Serverless backend:** keep the frontend static while isolating LLM extraction, report persistence and lead capture in Vercel functions; external credentials and database setup remain deployment prerequisites.
 2. **Deterministic calculator:** keep pricing arithmetic explainable and testable; do not let an LLM invent costs or savings.
 3. **Manual/local intake fallback:** preserve usability if the LLM provider or rate limiter is unavailable; only configured deployments use server-side structured extraction.
-4. **Sequential savings:** model selection is calculated first, verified batch discounts apply only to the declared eligible share, and the assignment's hypothetical 20% commitment assumption applies to the remainder. Cache and routing savings stay zero without the required usage inputs.
+4. **Sequential savings:** model selection is calculated first, verified batch discounts apply only to the declared eligible share, measured Groq cache hits apply only to repeated-prefix tokens outside batch traffic, and routing applies only to the user-declared quality-validated share. The assignment's hypothetical 20% commitment assumption applies last.
 5. **Provisional quality tiers:** provide a useful shortlist while clearly labelling it unvalidated; do not claim benchmark equivalence.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md), [PRICING_SOURCES.md](PRICING_SOURCES.md), [MODEL_TIERS.md](MODEL_TIERS.md), [PROMPTS.md](PROMPTS.md), [TESTS.md](TESTS.md), and [BUILD_LOG.md](BUILD_LOG.md).
