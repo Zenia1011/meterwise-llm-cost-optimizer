@@ -12,7 +12,8 @@ const workloadSchema=z.object({
   task:taskSchema,
   quality:qualitySchema,
   repeated:z.number().finite().min(0).max(1),
-  batch:z.number().finite().min(0).max(1)
+  batch:z.number().finite().min(0).max(1),
+  cacheHitRate:z.number().finite().min(0).max(1).default(0)
 }).strict();
 
 /** Canonical complete workload payload used by saved/shareable reports. */
@@ -30,6 +31,7 @@ const extractedWorkloadSchema=z.object({
   quality:qualitySchema.nullable(),
   repeated:z.number().finite().min(0).max(1).nullable(),
   batch:z.number().finite().min(0).max(1).nullable(),
+  cacheHitRate:z.number().finite().min(0).max(1).nullable(),
   inferred:z.array(z.string()),
   confidence:z.number().min(0).max(1)
 }).strict();
