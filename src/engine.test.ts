@@ -74,6 +74,24 @@ describe('cost engine', () => {
     expect(result.optimized).toBeCloseTo(result.recommendedCost - batchSaved - (result.recommendedCost - batchSaved) * 0.2);
   });
 
+  it('considers same-provider alternatives in model selection', () => {
+    const result = calculateLine({ ...base, quality: 'frontier' });
+    expect(result.options.some(model => model.id === 'gpt-5.6-sol')).toBe(true);
+  });
+
+  it('includes eligible alternatives from other providers', () => {
+    const result = calculateLine({ ...base, task: 'classification', quality: 'cheapest' });
+    expect(result.options.some(model => model.provider === 'DeepSeek')).toBe(true);
+    expect(result.options.some(model => model.provider === 'Groq')).toBe(true);
+  });
+
+  it('uses the selected DeepSeek model cache-hit discount for off-peak estimates', () => {
+    const workload = { ...base, task: 'code' as const, quality: 'frontier' as const, repeated: 0.5, cacheHitRate: 0.8 };
+    const result = calculateLine(workload);
+    const expected = workload.requests / 1e6 * workload.inputTokens * result.recommended.input * 0.5 * 0.8 * result.recommended.cacheDiscount!;
+    expect(result.recommended.id).toBe('deepseek-v4-pro');
+    expect(result.levers.find(x => x.name === 'Prompt caching')!.saved).toBeCloseTo(expected);
+  });
   it('handles zero requests', () => {
     const result = calculateLine({ ...base, requests: 0 });
     expect(result.current).toBe(0);
