@@ -25,7 +25,7 @@ Official pricing: https://platform.claude.com/docs/en/about-claude/pricing
 | Claude Sonnet 5.5 / `claude-sonnet-5-5` | $2.00 | $10.00 | $0.10 | $2.50 |
 | Claude Haiku 5.5 / `claude-haiku-5-5` | $0.10* | $0.50* | $0.01* | $0.125* |
 
-Claude Haiku 5.5 prices shown with * apply to prompts up to 100K tokens; larger prompts have materially higher rates. Opus 5.5 and Sonnet 5.5 are $4/$20 and $2/$10 respectively. The calculator does not model prompt-length-dependent Haiku pricing, cache write/read, or tool-use token overhead. Anthropic's cache pricing depends on write TTL and cache-hit conditions; the calculator does not apply it.
+Claude Haiku 5.5 prices shown with * apply to prompts up to 100K tokens; larger prompts have materially higher rates. Opus 5.5 and Sonnet 5.5 are $4/$20 and $2/$10 respectively. The calculator does not model prompt-length-dependent Haiku pricing, cache write/read, or tool-use token overhead. The provider overview labels Haiku 5.5 pricing as starting at $0.10/$0.50 per MTok; confirm the exact prompt-length band in the live pricing table before using long-context estimates. Anthropic's cache pricing depends on write TTL and cache-hit conditions; the calculator does not apply it.
 
 ## Google Gemini
 
@@ -50,8 +50,8 @@ Official model catalogue/API identifiers: https://docs.mistral.ai/models and htt
 | Model/API ID | Input | Cached input | Output |
 |---|---:|---:|---:|
 | Mistral Large 4 / `mistral-large-4-0` | $0.70 | $0.07 | $2.10 |
-| Mistral Small 4 / `mistral-small-4-0-26-03` | $0.15 | Not listed | $0.60 |
-| Ministral 3 3B / `ministral-3b-2512` | $0.10 | Not listed | $0.10 |
+| Mistral Small 4 / `mistral-small-4-0-26-03` | $0.15 | $0.015 | $0.60 |
+| Ministral 3 3B / `ministral-3b-2512` | $0.10 | $0.01 | $0.10 |
 
 Mistral lists the rates per million tokens. The model catalogue uses fixed identifiers where documented; confirm account access and lifecycle before deployment. Cached input rates are reference-only in the current calculator.
 
@@ -60,7 +60,7 @@ Mistral lists the rates per million tokens. The model catalogue uses fixed ident
 Official pricing: https://api-docs.deepseek.com/quick_start/pricing  
 Official changelog: https://api-docs.deepseek.com/updates/
 
-The catalogue includes `deepseek-flash` and `deepseek-v4-pro` using off-peak cache-miss rates. Off-peak cache-hit input is $0.003 and $0.022 respectively. The calculator uses the user-supplied observed cache-hit rate and assumes all traffic is off-peak; peak rates double on weekdays during 01:00–04:00 and 06:00–10:00 UTC, excluding Chinese public holidays. The time-of-day premium is not modelled.
+The catalogue includes `deepseek-flash` (currently served by DeepSeek-V4.1-Flash-1214 as of the 2026-12-14 provider update) and `deepseek-v4-pro` (DeepSeek-V4-Pro-0813) using off-peak cache-miss rates. Off-peak cache-hit input is $0.003 and $0.022 respectively. The calculator uses the user-supplied observed cache-hit rate and assumes all traffic is off-peak; peak rates double on weekdays during 01:00–04:00 and 06:00–10:00 UTC, excluding Chinese public holidays. The time-of-day premium is not modelled.
 
 ## Groq — hosted open-weight models
 
