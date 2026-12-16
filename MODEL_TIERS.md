@@ -19,7 +19,7 @@
 | RAG / Q&A | GPT-5.6 Sol; Claude Opus 5.5 | GPT-5.6 Terra; Claude Sonnet 5.5; Gemini 3.5 Flash; Mistral Small 4 | Gemini Flash-Lite; Ministral 3 3B | Answer correctness against source, citation precision/recall, groundedness and abstention |
 | Agentic / multi-step | Claude Opus 5.5; GPT-5.6 Sol; Mistral Large 4 | Claude Sonnet 5.5; GPT-5.6 Terra; Mistral Small 4; GPT-OSS 120B on Groq | No default tier-1 recommendation | End-to-end task success, tool-call correctness, retries, recovery, latency and total run cost |
 
-**Important:** these candidate groupings are initial product hypotheses informed by model positioning and capability documentation, not comparative test results. Models shown in the same tier have not been proven equivalent. The app's current engine uses a global tier number, not the task-specific matrix above; task-aware eligibility is still a required implementation improvement.
+**Important:** these candidate groupings are initial product hypotheses informed by model positioning and capability documentation, not comparative test results. Models shown in the same tier have not been proven equivalent. The app now uses a provisional task-specific tier map derived from this shortlist. A model without a listed tier for a task is excluded from recommendations for that task. These assignments remain hypotheses, not benchmark results.
 
 ## Primary references to use when building an evaluation
 
