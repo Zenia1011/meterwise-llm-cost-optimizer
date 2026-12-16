@@ -11,7 +11,7 @@ Meterwise is a React + TypeScript prototype that estimates monthly text-token AP
 - Deterministic monthly token-cost calculation and price-based alternatives.
 - Provisional quality-tier filter (heuristic only; not benchmark validated).
 - Local browser persistence and URL-encoded share payloads.
-- Plain-English draft parser that runs locally; it is not an LLM integration.
+- Plain-English intake calls a rate-limited Vercel serverless endpoint for strict structured extraction when server secrets are configured; local parser fallback remains available.
 - Zod validation for shared workload payloads.
 - Automated unit tests, TypeScript checks and production build.
 
@@ -19,10 +19,10 @@ Meterwise is a React + TypeScript prototype that estimates monthly text-token AP
 - Prices are dated standard text-token list rates checked on 2026-12-16, not a live provider quote or a full invoice estimate. Context-length bands, cached tokens, batch/priority processing, region, modalities, tools and contract terms are not fully modelled.
 - The recommendation tier is a provisional heuristic, not evidence that models are quality-equivalent. Run task-specific evaluations before switching.
 - The calculator estimates model selection only. It does not claim savings from caching, batch processing, routing or committed-use discounts.
-- The free-text intake is deterministic local parsing, not an LLM call.
+- AI intake requires the Vercel environment variables below and fails closed to local/manual input if unavailable.
 - Workloads are stored in browser localStorage. The share URL encodes workload data in the URL; it is not server-side report storage.
 - Email save is demo-only. No email is transmitted or persisted.
-- There is no backend, authentication, live provider billing integration, server-side lead capture, or dynamic price refresh.
+- Lead capture, email delivery, durable public report storage, authentication, live provider billing integration and dynamic price refresh are not implemented.
 
 ## Run locally
 1. Install Node.js 20 or later.
@@ -31,7 +31,7 @@ Meterwise is a React + TypeScript prototype that estimates monthly text-token AP
 4. Run checks: `npm test`, `npm run typecheck`, `npm run build`.
 
 ## Deployment
-The frontend is deployed as a static Vite app on Vercel. Build command: `npm run build`; output directory: `dist`. No secret environment variables are required for the current demo. Never put provider API keys in Vite client-side variables.
+The frontend is deployed as a static Vite app on Vercel. Build command: `npm run build`; output directory: `dist`. Configure these server-side Vercel environment variables to enable AI intake: `OPENAI_API_KEY`, `UPSTASH_REDIS_REST_URL`, and `UPSTASH_REDIS_REST_TOKEN`. The endpoint uses a 10-call/IP/day and 100-call/global/day cap, 4,000-character input limit, 700-token output limit and 12-second timeout. Without these variables, intake falls back to the local parser. Never put provider API keys in Vite client-side variables.
 
 ## Architecture and product decisions
 
