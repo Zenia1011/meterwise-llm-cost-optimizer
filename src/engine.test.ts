@@ -61,6 +61,12 @@ describe('cost engine', () => {
     expect(result.levers.find(x => x.name === 'Request routing')!.saved).toBe(0);
   });
 
+  it('routes only the explicitly quality-validated share to a cheaper task-tier economy model', () => {
+    const result = calculateLine({ ...base, task: 'classification', routableShare: 0.5 });
+    const routing = result.levers.find(x => x.name === 'Request routing')!.saved;
+    expect(routing).toBeGreaterThan(0);
+    expect(routing).toBeCloseTo((result.recommendedCost - 100000 / 1e6 * (1000 * 0.1 + 200 * 0.1)) * 0.5);
+  });
   it('applies the stated 20 percent commitment scenario after batch savings', () => {
     const result = calculateLine(base);
     const batchSaved = result.levers.find(x => x.name === 'Batch processing')!.saved;
