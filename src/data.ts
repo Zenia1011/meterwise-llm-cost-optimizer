@@ -1,13 +1,14 @@
 import type {Model} from './types';
 
-// Standard USD list prices per 1M text tokens checked against provider pricing
-// documentation on 2026-12-16. This simplified catalogue uses short-context
-// standard rates where providers publish context bands. It excludes batch,
-// regional, priority, cached-token, tool, modality and negotiated pricing.
+// Standard USD list prices per 1M text tokens. OpenAI GPT-5.6 rates below
+// were transcribed from the provider pricing page supplied for this audit.
+// cacheRead is the cached-input rate; cacheWrite stores the 30-minute write
+// rate where the current Model type supports only one write-rate field.
+// The calculator currently prices standard uncached input/output only.
 export const models:Model[]=[
-  {id:'gpt-5.6-sol',provider:'OpenAI',name:'GPT-5.6 Sol',input:2.5,output:15,cacheRead:.25,cacheWrite:3.125,tier:3,source:'https://developers.openai.com/api/docs/pricing'},
-  {id:'gpt-5.6-terra',provider:'OpenAI',name:'GPT-5.6 Terra',input:1,output:6,cacheRead:.1,cacheWrite:1.25,tier:2,source:'https://developers.openai.com/api/docs/pricing'},
-  {id:'gpt-5.6-luna',provider:'OpenAI',name:'GPT-5.6 Luna',input:.1,output:.6,cacheRead:.01,cacheWrite:.125,tier:1,source:'https://developers.openai.com/api/docs/pricing'},
+  {id:'gpt-5.6-sol',provider:'OpenAI',name:'GPT-5.6 Sol',input:5,output:30,cacheRead:.5,cacheWrite:6.25,tier:3,source:'https://developers.openai.com/api/docs/pricing'},
+  {id:'gpt-5.6-terra',provider:'OpenAI',name:'GPT-5.6 Terra',input:2,output:12,cacheRead:.2,cacheWrite:2.5,tier:2,source:'https://developers.openai.com/api/docs/pricing'},
+  {id:'gpt-5.6-luna',provider:'OpenAI',name:'GPT-5.6 Luna',input:.2,output:1.2,cacheRead:.02,cacheWrite:.25,tier:1,source:'https://developers.openai.com/api/docs/pricing'},
   {id:'claude-sonnet-5',provider:'Anthropic',name:'Claude Sonnet 5',input:3,output:15,cacheRead:.3,cacheWrite:3.75,tier:3,source:'https://platform.claude.com/docs/en/about-claude/pricing'},
   {id:'claude-haiku-4-5',provider:'Anthropic',name:'Claude Haiku 4.5',input:1,output:5,cacheRead:.1,cacheWrite:1.25,tier:2,source:'https://platform.claude.com/docs/en/about-claude/pricing'},
   {id:'gemini-3.6-flash',provider:'Google',name:'Gemini 3.6 Flash',input:1.5,output:7.5,cacheRead:.15,cacheWrite:.15,tier:3,source:'https://ai.google.dev/gemini-api/docs/pricing'},
