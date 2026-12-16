@@ -31,16 +31,16 @@ Claude Haiku 5.5 prices shown with * apply to prompts up to 100K tokens; larger 
 
 Official pricing: https://ai.google.dev/gemini-api/docs/pricing
 
-The catalogue contains Gemini 3.6 Flash, Gemini 3.5 Flash, Gemini 3.5 Flash-Lite and Gemini 3.1 Flash-Lite. The values below are the calculator's current snapshot, but Google API vs Vertex AI rate cards and promotional pricing need reconciliation; treat Google recommendations as provisional until that audit is complete. Gemini 3.6 Flash has a promotional price through 2026-12-31; the published price increases from 2027-01-01. The calculator does not model region uplifts, >200K input bands, batch/flex rates, audio/image/video tokens or cache storage fees. Verify current API IDs and project eligibility before purchasing.
+The catalogue contains Gemini 3.6 Flash, Gemini 3.5 Flash, Gemini 3.5 Flash-Lite and Gemini 3.1 Flash-Lite. The values below are the standard paid Gemini Developer API text-token rates, not Vertex AI rates or discounted Batch/Flex rates. The calculator does not model region uplifts, >200K input bands, Batch/Flex rates, audio/image/video tokens, Google Search/Maps grounding or context-cache storage fees. Verify current project eligibility before purchasing.
 
 | Model/API ID | Input | Output | Cached input |
 |---|---:|---:|---:|
-| Gemini 3.6 Flash / `gemini-3.6-flash` | $0.75 | $3.75 | $0.075 |
+| Gemini 3.6 Flash / `gemini-3.6-flash` | $1.50 | $7.50 | $0.15 |
 | Gemini 3.5 Flash / `gemini-3.5-flash` | $1.50 | $9.00 | $0.15 |
 | Gemini 3.5 Flash-Lite / `gemini-3.5-flash-lite` | $0.30 | $2.50 | $0.03 |
 | Gemini 3.1 Flash-Lite / `gemini-3.1-flash-lite` | $0.25 | $1.50 | $0.025 |
 
-Source: [Google Cloud Model Garden pricing](https://cloud.google.com/model-garden/pricing) and [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing). Gemini 3.6 Flash is $0.75/$3.75 through 2026-12-31 and scheduled to become $1.50/$7.50 on 2027-01-01.
+Source: [Gemini Developer API pricing](https://ai.google.dev/gemini-api/docs/pricing) and [Gemini API model list](https://ai.google.dev/gemini-api/docs/models). Gemini 3.6 Flash standard paid rates are $1.50/$7.50; $0.75/$3.75 are the separately priced Batch/Flex rates. Context caching also has a separate $1.00 per 1M tokens per hour storage fee, which is not included in the calculator.
 
 ## Mistral
 
