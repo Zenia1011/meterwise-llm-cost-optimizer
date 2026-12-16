@@ -60,7 +60,7 @@ Mistral lists the rates per million tokens. The model catalogue uses fixed ident
 Official pricing: https://api-docs.deepseek.com/quick_start/pricing  
 Official changelog: https://api-docs.deepseek.com/updates/
 
-The catalogue includes `deepseek-flash` (currently served by DeepSeek-V4.1-Flash-1214 as of the 2026-12-14 provider update) and `deepseek-v4-pro` (DeepSeek-V4-Pro-0813) using off-peak cache-miss rates. Off-peak cache-hit input is $0.003 and $0.022 respectively. The calculator uses the user-supplied observed cache-hit rate and assumes all traffic is off-peak; peak rates double on weekdays during 01:00–04:00 and 06:00–10:00 UTC, excluding Chinese public holidays. The time-of-day premium is not modelled.
+The catalogue includes `deepseek-flash` (currently served by DeepSeek-V4.1-Flash-1214 as of the 2026-12-14 provider update) and `deepseek-v4-pro` (DeepSeek-V4-Pro-0813) using off-peak cache-miss rates. The API identifiers remain `deepseek-flash` and `deepseek-v4-pro`; version labels are explanatory and do not replace the API IDs. Off-peak cache-hit input is $0.003 and $0.022 respectively. The calculator uses the user-supplied observed cache-hit rate and assumes all traffic is off-peak; peak rates double on weekdays during 01:00–04:00 and 06:00–10:00 UTC, excluding Chinese public holidays. The time-of-day premium is not modelled.
 
 ## Groq — hosted open-weight models
 
