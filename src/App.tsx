@@ -55,7 +55,7 @@ function App(){
     reportId=reportData.id;
     const reportUrl=new URL(location.href);reportUrl.search='';reportUrl.searchParams.set('report',String(reportId));history.replaceState(null,'',reportUrl.toString());
    }
-   const reportUrl=new URL(location.href);reportUrl.search='';reportUrl.searchParams.set('report',reportId);
+   const reportUrl=new URL(location.href);reportUrl.search='';reportUrl.searchParams.set('report',String(reportId));
    const response=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,company,role,spendBand,reportUrl:reportUrl.toString()})});
    const result=await response.json();
    setNotice(result.message||(result.saved?(result.emailSent?'Report saved and confirmation email sent.':'Report saved; confirmation email was not sent.'):(result.error||'Lead capture is unavailable.')));
