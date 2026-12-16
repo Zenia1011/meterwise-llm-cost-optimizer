@@ -13,7 +13,7 @@ export function calculateLine(w:Workload):LineResult{
   // Only compare models that meet the requested tier. Keep the current model
   // eligible even when it is the only match from its provider.
   const eligible=models.filter(m=>
-    m.tier>=floor[w.quality] &&
+    (m.taskTiers?.[w.task]??0)>=floor[w.quality] &&
     (m.tasks===undefined || m.tasks.includes(w.task)) &&
     (m.provider!==currentModel.provider || m.id===currentModel.id)
   );
