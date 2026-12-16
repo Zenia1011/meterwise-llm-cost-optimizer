@@ -1,3 +1,3 @@
 import {describe,it,expect} from 'vitest'; import {intakeSchema} from './validate';
-const valid={workloads:[{provider:'OpenAI',modelId:'gpt-4.1',requests:10,inputTokens:20,outputTokens:5,task:'chat',quality:'good',repeated:.2,batch:.1}]};
+const valid={workloads:[{provider:'OpenAI',modelId:'gpt-5.6-terra',requests:10,inputTokens:20,outputTokens:5,task:'chat',quality:'good',repeated:.2,batch:.1}]};
 describe('intake validation',()=>{it('accepts a valid structured workload',()=>expect(intakeSchema.safeParse(valid).success).toBe(true));it('rejects negative request volume',()=>expect(intakeSchema.safeParse({workloads:[{...valid.workloads[0],requests:-1}]}).success).toBe(false));it('rejects invalid task enum',()=>expect(intakeSchema.safeParse({workloads:[{...valid.workloads[0],task:'vibes'}]}).success).toBe(false));});
