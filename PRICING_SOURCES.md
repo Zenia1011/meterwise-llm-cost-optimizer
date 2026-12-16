@@ -1,13 +1,13 @@
 # Pricing Sources — Audit
 
 **Audit date:** 2026-12-16  
-**Status:** The catalogue is a simplified, partially verified snapshot. Do not present estimates as provider quotes. Prices are USD per 1 million tokens unless stated otherwise. Provider prices, model availability, plan eligibility and pricing dimensions can change; recheck before a purchasing decision.
+**Status:** Partially verified snapshot only. Do not present estimates as provider quotes. Prices are USD per 1 million tokens unless stated otherwise. Recheck model availability, exact API IDs, plan eligibility and provider pricing before purchasing.
 
-## OpenAI — GPT-5.6 entries updated
+## OpenAI — GPT-5.6
 
 Official source: https://developers.openai.com/api/docs/pricing
 
-The GPT-5.6 rates below were supplied from the OpenAI pricing page and transcribed into `src/data.ts`:
+Rates transcribed from the OpenAI pricing page supplied for this audit:
 
 | Model | Standard input | Standard output | Cached input | 30-minute cache write | 12-hour cache write |
 |---|---:|---:|---:|---:|---:|
@@ -15,49 +15,55 @@ The GPT-5.6 rates below were supplied from the OpenAI pricing page and transcrib
 | GPT-5.6 Terra | $2.00 | $12.00 | $0.20 | $2.50 | $5.00 |
 | GPT-5.6 Luna | $0.20 | $1.20 | $0.02 | $0.25 | $0.50 |
 
-**Implementation limitation:** The current `Model` type has only one cache-write field. It stores the 30-minute write rate; the 12-hour write rate is documented here but cannot be represented independently. The current calculator estimates standard uncached text input/output only. It does not apply cached-input, cache-write, batch/flex, Fast/Ultrafast, background-request, regional-processing, FedRAMP, Private Inference, multimodal, audio, image, tool or hosted-container pricing.
+The code stores the 30-minute cache-write rate because the current `Model` type has only one cache-write field. The 12-hour rate is documented here but not represented separately. The calculator currently charges standard uncached text input/output only. It does not apply cached-input, cache-write, batch/flex, Fast/Ultrafast, background, regional, FedRAMP, Private Inference, multimodal, audio, image, tool or hosted-container pricing.
 
-The supplied pricing page also lists newer GPT-6-series models, including GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna. They have not been added to the catalogue in this change. Deprecated model rows should not be treated as recommended current options.
+The supplied page also lists newer GPT-6-series models. They are not added to the catalogue in this update.
 
 ## Anthropic
 
 Official pricing: https://platform.claude.com/docs/en/about-claude/pricing
 
-The catalogue currently includes `claude-sonnet-5` and `claude-haiku-4-5`. The Sonnet entry's exact current model ID and rates have not been revalidated in this update. Do not treat these entries as verified current pricing until the exact SKU, prompt-length band, cache-read rate and cache-write TTL are checked against the official page.
+The current price entries used in `src/data.ts` are:
+- Claude Sonnet 5.5 reference rate: input $2.00, output $10.00 per MTok.
+- Claude Haiku 4.5 reference rate: input $1.00, output $5.00 per MTok.
+
+**Important ID mismatch:** the catalogue's Sonnet entry is still named/identified as `claude-sonnet-5`, while the rate reference is Sonnet 5.5. The exact API model ID and any prompt-length/cache TTL conditions must be verified before this entry is described as production-ready. The current calculator does not apply cached-token rates.
 
 ## Google Gemini
 
 Official pricing: https://ai.google.dev/gemini-api/docs/pricing
 
-The catalogue currently includes Gemini Flash and Flash-Lite labels. Exact current model IDs, context-length bands, paid/free tier, cached-input rates and batch pricing have not been revalidated in this update. Do not treat these entries as verified current pricing.
+The catalogue's Gemini model IDs and rates have not been fully reconciled to the current official pricing table. In particular, Gemini 3.6 Flash has time-limited introductory pricing and a scheduled price change; the model page also warns that new/inactive projects can be blocked from using it. Do not rely on these Google entries for a purchasing decision until exact model IDs, effective dates, context bands and paid-tier rates are verified. See the provider's [Gemini 3.6 Flash model page](https://docs.cloud.google.com/gemini/platform/models/gemini/3-6-flash?hl=en).
 
 ## Mistral
 
 Official pricing: https://docs.mistral.ai/inference/pricing
 
-Mistral is not currently represented in `src/data.ts`. The official pricing page must be checked for exact current SKUs and applicable input/output/cache rates before adding models.
+Mistral is not currently represented in `src/data.ts`. Verify exact current SKUs and published input/output/cache rates before adding it.
 
 ## DeepSeek
 
 Official pricing: https://api-docs.deepseek.com/quick_start/pricing  
 Official changelog: https://api-docs.deepseek.com/updates/
 
-DeepSeek is not currently represented in `src/data.ts`. Its pricing may vary by peak/off-peak time and cache hit/miss status. The current calculator schema cannot represent those dimensions; do not add a single blended rate without explicitly documenting the simplification.
+DeepSeek is not currently represented in `src/data.ts`. Pricing can vary by peak/off-peak time and cache hit/miss status. The current calculator schema cannot represent those dimensions, so do not add a blended rate without clearly documenting that simplification.
 
 ## Groq
 
 Official supported models: https://console.groq.com/docs/models  
+Official GPT-OSS 120B model page: https://console.groq.com/docs/model/openai/gpt-oss-120b  
 Official deprecations: https://console.groq.com/docs/deprecations
 
-The catalogue includes `openai/gpt-oss-120b` with a previously recorded $0.15 input / $0.60 output rate. This entry must be rechecked against the current official Groq model page before being described as current. Groq rates and availability can be plan-specific and may change.
+The catalogue currently uses the Groq GPT-OSS 120B reference rates of input $0.33, cached input $0.17 and output $0.71 per MTok. Confirm current plan eligibility and rate card before relying on them; Groq pricing and availability can change.
 
-## Calculator scope and required follow-up
+## Calculator scope and remaining gaps
 
-1. The calculator currently computes standard input/output token costs. It does not calculate caching, batch, routing, committed-use or provider-specific discounts.
-2. `cacheRead` and `cacheWrite` are stored in the model data but are not applied by the current cost formula.
-3. The schema needs separate fields for cache-write TTLs, context-length bands, peak/off-peak windows, batch/flex, speed tiers, modality and region before those can be estimated accurately.
-4. Add a checked-at date and exact official source URL for every exact SKU.
-5. Verify all non-OpenAI catalogue entries against current official provider documentation before calling the whole catalogue current.
-6. Keep the UI's illustrative-estimate disclaimer until the catalogue and calculation logic are fully validated.
+1. The calculator computes standard input/output token costs only. It does not calculate caching, batch, routing, committed-use or provider-specific discounts.
+2. `cacheRead` and `cacheWrite` are reference fields and are not applied by the current cost formula.
+3. The schema needs distinct fields for cache-write TTLs, context-length bands, peak/off-peak windows, batch/flex, speed tiers, modality and region before those can be estimated.
+4. The Sonnet 5.5 rate / `claude-sonnet-5` ID mismatch must be resolved.
+5. Reconcile Google model prices and effective dates; validate all non-OpenAI SKUs against official provider docs.
+6. Mistral and DeepSeek are not in the current catalogue, despite being discussed in the broader provider research.
+7. Keep the UI's illustrative-estimate disclaimer until the full catalogue and calculation logic are validated.
 
-**Scope note:** This file records the OpenAI GPT-5.6 correction and the remaining validation gaps. Updating the three OpenAI rates does not mean the full multi-provider catalogue is verified.
+**Scope note:** Updating a few provider rates does not mean the multi-provider catalogue is complete or fully verified.
