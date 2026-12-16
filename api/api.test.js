@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import reportsHandler from './reports.js';
+import intakeHandler from './intake.js';
 import leadsHandler from './leads.js';
 import shareHandler from './share.js';
 import ogHandler from './og.js';
@@ -11,6 +12,30 @@ function responseMock() {
 afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 
 describe('serverless API validation and persistence', () => {
+  it('rejects non-POST intake requests without calling the model', async () => {
+    const res = responseMock();
+    await intakeHandler({ method: 'GET', headers: {} }, res);
+    expect(res.statusCode).toBe(405);
+    expect(res.body.error).toMatch(/Method not allowed/);
+  });
+
+  it('uses manual fallback when AI intake is not configured', async () => {
+    const res = responseMock();
+    await intakeHandler({ method: 'POST', headers: {}, body: { text: 'A support bot handles 10k requests.' } }, res);
+    expect(res.statusCode).toBe(503);
+    expect(res.body.error).toMatch(/manual workload form/);
+  });
+
+  it('rejects empty and oversized intake descriptions', async () => {
+    vi.stubEnv('OPENAI_API_KEY', 'test-key');
+    const empty = responseMock();
+    await intakeHandler({ method: 'POST', headers: {}, body: { text: '   ' } }, empty);
+    expect(empty.statusCode).toBe(400);
+    const oversized = responseMock();
+    await intakeHandler({ method: 'POST', headers: {}, body: { text: 'x'.repeat(4001) } }, oversized);
+    expect(oversized.statusCode).toBe(413);
+  });
+
   it('rejects oversized report payloads before storage access', async () => {
     const res = responseMock();
     await reportsHandler({ method: 'POST', headers: { 'content-length': '20000' }, body: { workloads: [] } }, res);
