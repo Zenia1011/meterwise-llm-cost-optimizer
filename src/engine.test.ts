@@ -31,8 +31,14 @@ describe('cost engine', () => {
     expect(result.levers.find(x => x.name === 'Prompt caching')!.saved).toBe(0);
   });
 
-  it('does not claim batch processing savings', () => {
-    const result = calculateLine(base);
+  it('applies the documented batch discount only to the eligible traffic share', () => {
+    const result = calculateLine({ ...base, provider: 'Groq', modelId: 'openai/gpt-oss-120b', batch: 0.4 });
+    expect(result.recommended.id).toBe('openai/gpt-oss-120b');
+    expect(result.levers.find(x => x.name === 'Batch processing')!.saved).toBeCloseTo(result.recommendedCost * 0.4 * 0.5);
+  });
+
+  it('does not apply batch savings when no model discount is recorded', () => {
+    const result = calculateLine({ ...base, provider: 'OpenAI', modelId: 'gpt-5.6-terra', batch: 1 });
     expect(result.levers.find(x => x.name === 'Batch processing')!.saved).toBe(0);
   });
 
@@ -41,9 +47,11 @@ describe('cost engine', () => {
     expect(result.levers.find(x => x.name === 'Request routing')!.saved).toBe(0);
   });
 
-  it('does not claim committed-use discounts', () => {
+  it('applies the stated 20 percent commitment scenario after batch savings', () => {
     const result = calculateLine(base);
-    expect(result.levers.find(x => x.name === 'Committed-use discounts')!.saved).toBe(0);
+    const batchSaved = result.levers.find(x => x.name === 'Batch processing')!.saved;
+    expect(result.levers.find(x => x.name === 'Committed-use discounts')!.saved).toBeCloseTo((result.recommendedCost - batchSaved) * 0.2);
+    expect(result.optimized).toBeCloseTo(result.recommendedCost - batchSaved - (result.recommendedCost - batchSaved) * 0.2);
   });
 
   it('handles zero requests', () => {
