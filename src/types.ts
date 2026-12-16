@@ -12,6 +12,8 @@ export type Model={
   source:string;
   /** Optional task categories supported by the provisional catalogue rubric. */
   tasks?:Task[];
+  /** Provisional task-specific tiers from MODEL_TIERS.md; absent means not shortlisted. */
+  taskTiers?:Partial<Record<Task,number>>;
 };
 export type Workload={
   id:string;
