@@ -22,7 +22,7 @@
 - Created the public GitHub repository and deployed the frontend to Vercel.
 
 **Validation completed:**
-- GitHub Actions CI: latest verified run passed ESLint, TypeScript, all 41 automated tests and production build. Earlier Day 1 local test count is retained as a historical result.
+- GitHub Actions CI: latest verified run passed ESLint, TypeScript, all 45 automated tests and production build. Earlier Day 1 local test count is retained as a historical result.
 - `npm run typecheck`: passed.
 - `npm run build`: passed.
 - Opened the deployed site in an incognito window and confirmed that it loads without a Vercel login.
