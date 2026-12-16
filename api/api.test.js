@@ -5,7 +5,7 @@ import shareHandler from './share.js';
 import ogHandler from './og.js';
 
 function responseMock() {
-  return { statusCode: 200, headers: {}, body: null, setHeader(k, v) { this.headers[k] = v; }, end(v) { this.body = JSON.parse(v); } };
+  return { statusCode: 200, headers: {}, body: null, setHeader(k, v) { this.headers[k] = v; }, end(v) { try { this.body = JSON.parse(v); } catch { this.body = v; } } };
 }
 
 afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
