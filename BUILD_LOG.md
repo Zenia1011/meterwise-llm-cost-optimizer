@@ -31,49 +31,46 @@
 
 ## Day 2 — Pending
 
-**Date:** [Enter actual date.]
-**Hours worked:** [Enter actual hours.]
-**Shipped today:** [Record only work completed and link relevant commits.]
-**Learned:** [Record an actual learning.]
-**Stuck on:** [Record the real blocker, or write “None”.]
-**Next:** [State the next concrete task.]
+**Date:** 
+**Hours worked:** 
+**Shipped today:** 
+**Learned:** 
+**Stuck on:**
+**Next:** 
 
 ## Day 3 — Pending
 
-**Date:** [Enter actual date.]
-**Hours worked:** [Enter actual hours.]
-**Shipped today:** [Record only work completed and link relevant commits.]
-**Learned:** [Record an actual learning.]
-**Stuck on:** [Record the real blocker, or write “None”.]
-**Next:** [State the next concrete task.]
+**Date:** 
+**Hours worked:** 
+**Shipped today:** 
+**Learned:** 
+**Stuck on:** 
+**Next:** 
 
 ## Day 4 — Pending
 
-**Date:** [Enter actual date.]
-**Hours worked:** [Enter actual hours.]
-**Shipped today:** [Record only work completed and link relevant commits.]
-**Learned:** [Record an actual learning.]
-**Stuck on:** [Record the real blocker, or write “None”.]
-**Next:** [State the next concrete task.]
+**Date:** 
+**Hours worked:** 
+**Shipped today:** 
+**Learned:** 
+**Stuck on:** 
+**Next:**
 
 ## Day 5 — Pending
 
-**Date:** [Enter actual date.]
-**Hours worked:** [Enter actual hours.]
-**Shipped today:** [Record only work completed and link relevant commits.]
-**Learned:** [Record an actual learning.]
-**Stuck on:** [Record the real blocker, or write “None”.]
-**Next:** [State the next concrete task.]
+**Date:** 
+**Hours worked:**
+**Shipped today:** 
+**Learned:** 
+**Stuck on:** 
+**Next:** 
 
 ## Day 6 — Pending
 
-**Date:** [Enter actual date.]
-**Hours worked:** [Enter actual hours.]
-**Shipped today:** [Record only work completed and link relevant commits.]
-**Learned:** [Record an actual learning.]
-**Stuck on:** [Record the real blocker, or write “None”.]
-**Next:** [Record the final submission checks and any remaining limitations.]
+**Date:** 
+**Hours worked:**
+**Shipped today:**
+**Learned:**
+**Stuck on:**
+**Next:** 
 
----
-
-**Reminder:** Confirm the assignment's official start date, deadline, and required daily-log format from the recruiter-provided brief. The original brief has not been verified from the linked PDF in this conversation, so do not treat this starter log as proof that every brief requirement has been met.
