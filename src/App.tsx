@@ -45,7 +45,7 @@ function App(){
   } catch {setNotice('Report sharing is unavailable. Configure Supabase report storage first.');}
  }
  async function saveLead(){
-  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){setNotice('Enter a valid email address.');return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setNotice('Enter a valid email address.');return}
   try {
    let reportId=new URLSearchParams(location.search).get('report');
    if(!reportId){
