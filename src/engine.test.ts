@@ -129,6 +129,13 @@ describe('cost engine', () => {
     expect(result.options.some(model => model.id === 'claude-sonnet-5-5')).toBe(true);
   });
 
+  it('reports zero savings when a required quality-tier upgrade costs more', () => {
+    const result = calculateLine({ ...base, provider: 'DeepSeek', modelId: 'deepseek-flash', task: 'chat', quality: 'frontier' });
+    expect(result.recommended.id).toBe('deepseek-v4-pro');
+    expect(result.optimized).toBeGreaterThan(result.current);
+    expect(result.savings).toBe(0);
+  });
+
   it('does not recommend an economy model for code when no economy tier is listed', () => {
     const result = calculateLine({ ...base, task: 'code', quality: 'cheapest' });
     expect(result.options.every(model => (model.taskTiers?.code ?? 0) >= 1)).toBe(true);
