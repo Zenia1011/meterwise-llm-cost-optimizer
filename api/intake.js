@@ -63,15 +63,22 @@ export default async function handler(req, res) {
 
   let text;
   try {
-    const chunks = [];
-    for await (const chunk of req) {
-      chunks.push(Buffer.from(chunk));
-      if (Buffer.concat(chunks).length > 12_000) return json(res, 413, { error: "Request too large." });
+    let body = req.body;
+    if (typeof body === 'string') body = JSON.parse(body);
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      const chunks = [];
+      let size = 0;
+      for await (const chunk of req) {
+        const buffer = Buffer.from(chunk);
+        size += buffer.length;
+        if (size > 12_000) return json(res, 413, { error: 'Request too large.' });
+        chunks.push(buffer);
+      }
+      body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
     }
-    const body = JSON.parse(Buffer.concat(chunks).toString("utf8"));
     text = body?.text;
   } catch {
-    return json(res, 400, { error: "Send a valid JSON body." });
+    return json(res, 400, { error: 'Send a valid JSON body.' });
   }
 
   if (typeof text !== "string" || !text.trim()) return json(res, 400, { error: "Describe your LLM workload." });
