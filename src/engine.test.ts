@@ -32,7 +32,7 @@ describe('cost engine', () => {
   });
 
   it('applies the documented batch discount only to the eligible traffic share', () => {
-    const result = calculateLine({ ...base, provider: 'Groq', modelId: 'openai/gpt-oss-120b', batch: 0.4 });
+    const result = calculateLine({ ...base, provider: 'Groq', modelId: 'openai/gpt-oss-120b', task: 'agentic', quality: 'good', batch: 0.4 });
     expect(result.recommended.id).toBe('openai/gpt-oss-120b');
     expect(result.levers.find(x => x.name === 'Batch processing')!.saved).toBeCloseTo(result.recommendedCost * 0.4 * 0.5);
   });
