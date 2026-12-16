@@ -13,6 +13,20 @@ function config() {
   return { base: SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/meterwise_reports', key: SUPABASE_SERVICE_ROLE_KEY };
 }
 
+function sanitizeWorkloads(value) {
+  return value.map(w => ({
+    provider: w.provider,
+    modelId: w.modelId,
+    requests: w.requests,
+    inputTokens: w.inputTokens,
+    outputTokens: w.outputTokens,
+    task: w.task,
+    quality: w.quality,
+    repeated: w.repeated,
+    batch: w.batch
+  }));
+}
+
 function validWorkloads(value) {
   if (!Array.isArray(value) || value.length < 1 || value.length > 10) return false;
   const tasks = ['chat','classification','summarisation','code','rag','agentic'];
@@ -35,7 +49,7 @@ export default async function handler(req, res) {
     const body = typeof req.body === 'string' ? (() => { try { return JSON.parse(req.body); } catch { return null; } })() : req.body;
     if (!body || !validWorkloads(body.workloads)) return reply(res, 400, { error: 'Invalid report payload.' });
     const id = randomUUID();
-    const row = { id, workloads: body.workloads, created_at: new Date().toISOString() };
+    const row = { id, workloads: sanitizeWorkloads(body.workloads), created_at: new Date().toISOString() };
     try {
       const saved = await fetch(db.base, { method: 'POST', headers: { apikey: db.key, Authorization: 'Bearer ' + db.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) });
       if (!saved.ok) return reply(res, 502, { error: 'Could not save this report.' });
