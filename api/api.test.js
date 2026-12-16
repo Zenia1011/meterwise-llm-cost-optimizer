@@ -35,7 +35,7 @@ describe('serverless API validation and persistence', () => {
     expect(res.body.id).toMatch(/^[0-9a-f-]{36}$/i);
     const saved = JSON.parse(calls[1].options.body);
     expect(saved.workloads[0]).not.toHaveProperty('email');
-    expect(saved.workloads[0]).toEqual({ provider: 'OpenAI', modelId: 'gpt-4o-mini', requests: 10, inputTokens: 20, outputTokens: 5, task: 'chat', quality: 'good', repeated: 0, batch: 0 });
+    expect(saved.workloads[0]).toEqual({ provider: 'OpenAI', modelId: 'gpt-4o-mini', requests: 10, inputTokens: 20, outputTokens: 5, task: 'chat', quality: 'good', repeated: 0, batch: 0, cacheHitRate: 0 });
   });
 
   it('rejects a lead request when external storage and email are not configured', async () => {
