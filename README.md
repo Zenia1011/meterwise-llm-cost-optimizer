@@ -34,6 +34,14 @@ Meterwise is a React + TypeScript prototype that estimates monthly text-token AP
 The frontend is deployed as a static Vite app on Vercel. Build command: `npm run build`; output directory: `dist`. No secret environment variables are required for the current demo. Never put provider API keys in Vite client-side variables.
 
 ## Architecture and product decisions
+
+Five explicit trade-offs:
+1. **Static frontend before backend:** ship a deployable prototype quickly; accept that lead capture, server-side reports and real LLM intake remain incomplete.
+2. **Deterministic calculator:** keep pricing arithmetic explainable and testable; do not let an LLM invent costs or savings.
+3. **Manual/local intake fallback:** avoid exposing an API key or creating unbounded spend; this does not satisfy the required live LLM intake yet.
+4. **Conservative savings:** only model-selection savings are calculated. Caching, batch, routing and commitments remain zero until provider terms and input data are represented accurately.
+5. **Provisional quality tiers:** provide a useful shortlist while clearly labelling it unvalidated; do not claim benchmark equivalence.
+
 See [ARCHITECTURE.md](ARCHITECTURE.md), [PRICING_SOURCES.md](PRICING_SOURCES.md), [MODEL_TIERS.md](MODEL_TIERS.md), [PROMPTS.md](PROMPTS.md), [TESTS.md](TESTS.md), and [BUILD_LOG.md](BUILD_LOG.md).
 
 ## Submission integrity
