@@ -32,6 +32,8 @@ export type Workload={
   batch:number;
   /** Observed cache-hit rate among repeated-prefix tokens, from provider usage metrics. */
   cacheHitRate:number;
+  /** Share of traffic explicitly quality-validated for routing to the economy task tier. */
+  routableShare:number;
 };
 export type Lever={name:string;saved:number;note:string};
 export type LineResult={
