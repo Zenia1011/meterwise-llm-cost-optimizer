@@ -22,7 +22,7 @@ export function calculateLine(w:Workload):LineResult{
   const batchSaved=afterDowngrade*Math.min(1,Math.max(0,w.batch))*batchRate;
   const afterBatch=Math.max(0,afterDowngrade-batchSaved);
 
-  // Groq GPT-OSS and DeepSeek have cache discounts represented in the verified
+  // Groq GPT-OSS, DeepSeek and Mistral have cache discounts represented in the
   // catalogue. Apply each only to
   // repeated-prefix tokens with a user-supplied observed hit rate, and only
   // on non-batch traffic (Groq says the discounts do not stack).
