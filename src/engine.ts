@@ -14,6 +14,7 @@ export function calculateLine(w:Workload):LineResult{
   // eligible even when it is the only match from its provider.
   const eligible=models.filter(m=>
     m.tier>=floor[w.quality] &&
+    (m.tasks===undefined || m.tasks.includes(w.task)) &&
     (m.provider!==currentModel.provider || m.id===currentModel.id)
   );
   const sorted=[...eligible].sort((a,b)=>monthly(a,w)-monthly(b,w));
