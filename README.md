@@ -10,8 +10,8 @@ Meterwise is a React + TypeScript prototype that estimates monthly text-token AP
 - Multiple workload lines with provider, model, request volume and average input/output tokens.
 - Deterministic monthly token-cost calculation and price-based alternatives.
 - Provisional quality-tier filter (heuristic only; not benchmark validated).
-- Local browser persistence and URL-encoded share payloads.
-- Plain-English intake calls a rate-limited Vercel serverless endpoint for strict structured extraction when server secrets are configured; local parser fallback remains available.
+- Local browser persistence plus Supabase-backed share links when configured; shared records whitelist workload fields only.
+- Plain-English intake calls a rate-limited Vercel serverless endpoint for strict structured extraction when OpenAI and Upstash secrets are configured; manual/local fallback remains available.
 - Zod validation for shared workload payloads.
 - Automated unit tests, TypeScript checks and production build.
 
@@ -20,8 +20,8 @@ Meterwise is a React + TypeScript prototype that estimates monthly text-token AP
 - The recommendation tier is a provisional heuristic, not evidence that models are quality-equivalent. Run task-specific evaluations before switching.
 - The calculator estimates model selection only. It does not claim savings from caching, batch processing, routing or committed-use discounts.
 - AI intake requires the Vercel environment variables below and fails closed to local/manual input if unavailable.
-- Workloads are stored in browser localStorage. The share URL encodes workload data in the URL; it is not server-side report storage.
-- Email save is demo-only. No email is transmitted or persisted.
+- Editable workloads are stored in browser localStorage. When Supabase is configured, share links store approved workload/model/volume fields server-side; anyone with the bearer link can view them.
+- Lead submission stores the email, optional company, role, spend band and report URL in a private Supabase table, then sends a confirmation via Resend when configured. Without the required secrets it returns an explicit unavailable message and does not claim success.
 - Lead capture and confirmation email have serverless endpoints and a Supabase schema, but are not active until external services and credentials are configured. Authentication, dynamic Open Graph cards, live provider billing integration and dynamic price refresh remain unimplemented. Share links store only workload/model/volume data in Supabase; the public URL is a bearer link.
 
 ## Run locally
@@ -36,9 +36,9 @@ The frontend is deployed as a static Vite app on Vercel. Build command: `npm run
 ## Architecture and product decisions
 
 Five explicit trade-offs:
-1. **Static frontend before backend:** ship a deployable prototype quickly; accept that lead capture, server-side reports and real LLM intake remain incomplete.
+1. **Serverless backend:** keep the frontend static while isolating LLM extraction, report persistence and lead capture in Vercel functions; external credentials and database setup remain deployment prerequisites.
 2. **Deterministic calculator:** keep pricing arithmetic explainable and testable; do not let an LLM invent costs or savings.
-3. **Manual/local intake fallback:** avoid exposing an API key or creating unbounded spend; this does not satisfy the required live LLM intake yet.
+3. **Manual/local intake fallback:** preserve usability if the LLM provider or rate limiter is unavailable; only configured deployments use server-side structured extraction.
 4. **Conservative savings:** only model-selection savings are calculated. Caching, batch, routing and commitments remain zero until provider terms and input data are represented accurately.
 5. **Provisional quality tiers:** provide a useful shortlist while clearly labelling it unvalidated; do not claim benchmark equivalence.
 
@@ -46,3 +46,11 @@ See [ARCHITECTURE.md](ARCHITECTURE.md), [PRICING_SOURCES.md](PRICING_SOURCES.md)
 
 ## Submission integrity
 Customer interviews, personal retrospective, actual hours worked and day-by-day progress must be completed by the author using genuine evidence. Do not invent quotes, hours, experiments or customer outcomes. Compare the repository with the original assignment brief before submission.
+
+## Evidence still required before submission
+- Add at least three genuine product screenshots and a short demo video to this README.
+- Complete all six build-log days with actual dates, hours and work; repository history must independently reflect the assignment's required distinct commit days.
+- Complete the five retrospective answers from your own experience.
+- Conduct and document three genuine 10–15 minute interviews with LLM API spenders, including permissioned verbatim quotes.
+- Finish pricing/API-ID reconciliation and benchmark-backed task tiers. Current tiers are explicitly provisional.
+- Run a deployed smoke test after configuring OpenAI, Upstash, Supabase and Resend. CI alone does not verify those external integrations.
