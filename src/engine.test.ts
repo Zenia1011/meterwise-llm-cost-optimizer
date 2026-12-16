@@ -13,7 +13,8 @@ const base: Workload = {
   task: 'chat',
   quality: 'good',
   repeated: 0,
-  batch: 0
+  batch: 0,
+  cacheHitRate: 0
 };
 
 describe('cost engine', () => {
@@ -42,6 +43,18 @@ describe('cost engine', () => {
     expect(result.levers.find(x => x.name === 'Batch processing')!.saved).toBe(0);
   });
 
+  it('applies observed Groq cache hits only to repeated non-batch input tokens', () => {
+    const workload = { ...base, provider: 'Groq', modelId: 'openai/gpt-oss-120b', task: 'agentic' as const, repeated: 0.5, cacheHitRate: 0.8, batch: 0.25 };
+    const result = calculateLine(workload);
+    const expected = workload.requests / 1e6 * workload.inputTokens * result.recommended.input * 0.5 * 0.8 * 0.75 * 0.5;
+    expect(result.recommended.id).toBe('openai/gpt-oss-120b');
+    expect(result.levers.find(x => x.name === 'Prompt caching')!.saved).toBeCloseTo(expected);
+  });
+
+  it('does not claim cache savings without an observed cache-hit rate', () => {
+    const result = calculateLine({ ...base, provider: 'Groq', modelId: 'openai/gpt-oss-120b', task: 'agentic' });
+    expect(result.levers.find(x => x.name === 'Prompt caching')!.saved).toBe(0);
+  });
   it('does not claim routing savings', () => {
     const result = calculateLine(base);
     expect(result.levers.find(x => x.name === 'Request routing')!.saved).toBe(0);
