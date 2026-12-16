@@ -1,0 +1,58 @@
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import reportsHandler from './reports.js';
+import leadsHandler from './leads.js';
+
+function responseMock() {
+  return { statusCode: 200, headers: {}, body: null, setHeader(k, v) { this.headers[k] = v; }, end(v) { this.body = JSON.parse(v); } };
+}
+
+afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
+
+describe('serverless API validation and persistence', () => {
+  it('rejects invalid report payloads before touching storage', async () => {
+    vi.stubEnv('SUPABASE_URL', 'https://db.example');
+    vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'test-key');
+    const res = responseMock();
+    await reportsHandler({ method: 'POST', body: { workloads: [] }, headers: {} }, res);
+    expect(res.statusCode).toBe(400);
+    expect(res.body.error).toMatch(/Invalid report payload/);
+  });
+
+  it('stores only approved workload fields and returns a report ID', async () => {
+    vi.stubEnv('SUPABASE_URL', 'https://db.example');
+    vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'test-key');
+    vi.stubEnv('UPSTASH_REDIS_REST_URL', 'https://redis.example');
+    vi.stubEnv('UPSTASH_REDIS_REST_TOKEN', 'redis-token');
+    const calls = [];
+    vi.stubGlobal('fetch', vi.fn(async (url, options = {}) => {
+      calls.push({ url, options });
+      if (String(url).endsWith('/pipeline')) return { ok: true, json: async () => [{ result: 1 }] };
+      return { ok: true, status: 201, json: async () => [] };
+    }));
+    const res = responseMock();
+    await reportsHandler({ method: 'POST', headers: { 'x-forwarded-for': '203.0.113.10' }, body: { workloads: [{ provider: 'OpenAI', modelId: 'gpt-4o-mini', requests: 10, inputTokens: 20, outputTokens: 5, task: 'chat', quality: 'good', repeated: 0, batch: 0, email: 'private@example.com' }] } }, res);
+    expect(res.statusCode).toBe(201);
+    expect(res.body.id).toMatch(/^[0-9a-f-]{36}$/i);
+    const saved = JSON.parse(calls[1].options.body);
+    expect(saved.workloads[0]).not.toHaveProperty('email');
+    expect(saved.workloads[0]).toEqual({ provider: 'OpenAI', modelId: 'gpt-4o-mini', requests: 10, inputTokens: 20, outputTokens: 5, task: 'chat', quality: 'good', repeated: 0, batch: 0 });
+  });
+
+  it('rejects a lead request when external storage and email are not configured', async () => {
+    const res = responseMock();
+    await leadsHandler({ method: 'POST', body: { email: 'person@example.com' }, headers: {} }, res);
+    expect(res.statusCode).toBe(503);
+    expect(res.body.error).toMatch(/not configured/);
+  });
+
+  it('rejects external report URLs in lead submissions', async () => {
+    vi.stubEnv('SUPABASE_URL', 'https://db.example');
+    vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'test-key');
+    vi.stubEnv('RESEND_API_KEY', 'test-key');
+    vi.stubEnv('RESEND_FROM_EMAIL', 'Meterwise <reports@example.com>');
+    const res = responseMock();
+    await leadsHandler({ method: 'POST', headers: {}, body: { email: 'person@example.com', reportUrl: 'https://attacker.example/?report=123e4567-e89b-12d3-a456-426614174000' } }, res);
+    expect(res.statusCode).toBe(400);
+    expect(res.body.error).toMatch(/Invalid report link/);
+  });
+});
