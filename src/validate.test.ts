@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {intakeSchema,parseIntakeOutput,validateIntakeOutput,extractionSchema} from './validate';
+import {intakeSchema,parseIntakeOutput,extractionSchema} from './validate';
 
 const valid={workloads:[{provider:'OpenAI',modelId:'gpt-5.6-terra',requests:10,inputTokens:20,outputTokens:5,task:'chat',quality:'good',repeated:.2,batch:.1}]};
 const extracted={workloads:[{provider:null,modelId:null,requests:100,inputTokens:null,outputTokens:40,task:'chat',quality:null,repeated:null,batch:null,inferred:['requests'],confidence:.65}],clarifyingQuestions:['Which model do you use?']};
