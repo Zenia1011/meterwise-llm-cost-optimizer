@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 // Vercel serverless function. Secrets are server-side environment variables only.
 const MAX_TEXT_LENGTH = 4000;
 const MAX_DAILY_CALLS = 100;
@@ -86,7 +87,8 @@ export default async function handler(req, res) {
 
   const day = new Date().toISOString().slice(0, 10);
   const ip = String(req.headers["x-forwarded-for"] || "unknown").split(",")[0].trim();
-  const ipKey = `meterwise:intake:ip:${day}:${ip}`;
+  const ipHash = createHash('sha256').update(ip).digest('hex');
+  const ipKey = `meterwise:intake:ip:${day}:${ipHash}`;
   const globalKey = `meterwise:intake:global:${day}`;
 
   try {
