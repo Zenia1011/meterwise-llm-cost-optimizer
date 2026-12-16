@@ -13,7 +13,7 @@ Meterwise is a React + TypeScript prototype that estimates monthly text-token AP
 - Local browser persistence plus Supabase-backed share links when configured; shared records whitelist workload fields only.
 - Plain-English intake calls a rate-limited Vercel serverless endpoint for strict structured extraction when OpenAI and Upstash secrets are configured; manual/local fallback remains available.
 - Zod validation for shared workload payloads.
-- 45 automated tests across the cost engine (including task-specific tier filtering, cross-provider model selection, routing and cache discounts), input schemas, serverless API validation and dynamic share previews, plus TypeScript checks and production build.
+- 46 automated tests across the cost engine (including task-specific tier filtering, cross-provider model selection, routing and cache discounts), input schemas, serverless API validation and dynamic share previews, plus TypeScript checks and production build.
 
 ## Important limitations
 - Prices are dated standard text-token list rates checked on 2026-12-16, not a live provider quote or a full invoice estimate. Context-length bands, non-catalogue cache writes/hits, region, modalities, tools and contract terms are not fully modelled. Batch discounts are applied only to supported Claude/Groq catalogue models and the declared eligible traffic share.
