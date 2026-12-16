@@ -93,6 +93,14 @@ describe('cost engine', () => {
     expect(result.recommended.provider).not.toBe('OpenAI');
   });
 
+  it('applies Mistral cached-input pricing only to observed repeated-prefix hits', () => {
+    const workload = { ...base, provider: 'Mistral', modelId: 'mistral-small-4-0-26-03', task: 'code' as const, quality: 'good' as const, repeated: 0.4, cacheHitRate: 0.75 };
+    const result = calculateLine(workload);
+    const expected = workload.requests / 1e6 * workload.inputTokens * result.recommended.input * 0.4 * 0.75 * 0.9;
+    expect(result.recommended.id).toBe('mistral-small-4-0-26-03');
+    expect(result.levers.find(x => x.name === 'Prompt caching')!.saved).toBeCloseTo(expected);
+  });
+
   it('uses the selected DeepSeek model cache-hit discount for off-peak estimates', () => {
     const workload = { ...base, task: 'code' as const, quality: 'frontier' as const, repeated: 0.5, cacheHitRate: 0.8 };
     const result = calculateLine(workload);
