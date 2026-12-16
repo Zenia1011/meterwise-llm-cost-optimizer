@@ -60,29 +60,30 @@ Mistral lists the rates per million tokens. The model catalogue uses fixed ident
 Official pricing: https://api-docs.deepseek.com/quick_start/pricing  
 Official changelog: https://api-docs.deepseek.com/updates/
 
-DeepSeek is not yet included in the calculator. Its rate card has time-dependent peak/off-peak pricing and separate cache-hit/cache-miss rates. The current `Model` schema stores one standard input rate and cannot faithfully represent these dimensions. Do not add a blended number without exposing the assumption and selected time band.
+The catalogue includes `deepseek-flash` and `deepseek-v4-pro` using off-peak cache-miss rates. Off-peak cache-hit input is $0.003 and $0.022 respectively. The calculator uses the user-supplied observed cache-hit rate and assumes all traffic is off-peak; peak rates double on weekdays during 01:00–04:00 and 06:00–10:00 UTC, excluding Chinese public holidays. The time-of-day premium is not modelled.
 
-## Groq — hosted open-weight model
+## Groq — hosted open-weight models
 
 Official supported models: https://console.groq.com/docs/models  
 Official GPT-OSS 120B model page: https://console.groq.com/docs/model/openai/gpt-oss-120b
+Official GPT-OSS 20B model page: https://console.groq.com/docs/model/openai/gpt-oss-20b
 
-The catalogue uses GPT-OSS 120B via Groq at input $0.33, cached input $0.17 and output $0.71 per MTok. Confirm current plan eligibility and rate card before relying on the snapshot. Groq is the hosted inference provider; GPT-OSS is the model family.
+The catalogue uses GPT-OSS 120B via Groq at input $0.33, cached input $0.17 and output $0.71 per MTok, and GPT-OSS 20B at input $0.17, cached input $0.09 and output $0.36. Both support Batch API and prompt caching. Confirm current plan eligibility and rate card before relying on the snapshot. Groq is the hosted inference provider; GPT-OSS is the model family.
 
 ## Batch discounts and commitment scenario
 
 - Anthropic Message Batches: the official batch documentation describes a 50% discount for supported Claude model input and output tokens. The calculator applies this only to the user-entered batch-eligible traffic share and only to the listed Claude catalogue entries. Check model support and current batch terms before use: https://platform.claude.com/docs/en/build-with-claude/batch-processing
-- Groq Batch API: the official documentation describes 50% lower pricing for supported models, including `openai/gpt-oss-120b`; batch discounts do not stack with prompt caching. The calculator applies the 50% batch rate to the declared eligible share for this Groq model only: https://console.groq.com/docs/batch
+- Groq Batch API: the official documentation describes 50% lower pricing for supported models, including `openai/gpt-oss-120b`; batch discounts do not stack with prompt caching. The calculator applies the 50% batch rate to the declared eligible share for the listed GPT-OSS models: https://console.groq.com/docs/batch
 - Groq prompt caching: the official documentation says supported GPT-OSS models receive a 50% discount on successfully cached input tokens, with no additional cache fee. The calculator applies this only when the user enters an observed cache-hit rate, to the repeated-prefix share and only to non-batch traffic: https://console.groq.com/docs/prompt-caching
 - Committed capacity: the calculator applies a flat **20% illustrative discount** to spend remaining after model selection and batch processing, as the assignment's stated scenario assumption. This is not a provider-published universal discount, quote, or guarantee of eligibility.
 
 ## Calculator scope and remaining gaps
 
 1. Current cost formula uses standard input and output prices only.
-2. Cache savings are modelled only for Groq GPT-OSS 120B using a user-supplied observed cache-hit rate. Other provider cache write/read semantics are not modelled. Repeated-prefix share alone is not enough to infer cache hits.
+2. Cache savings are modelled for Groq GPT-OSS 20B/120B and DeepSeek using a user-supplied observed cache-hit rate. Other provider cache write/read semantics are not modelled. Repeated-prefix share alone is not enough to infer cache hits.
 3. Batch savings are calculated only for explicitly supported catalogue models and declared eligible traffic. Routing applies only to the share users explicitly mark as quality-validated for the cheapest tier-1 candidate; it assumes no fallback for that share. The 20% commitment scenario is an explicit assignment assumption, not a live quote.
 4. Google model IDs, price effective dates and context bands need a full audit.
-5. DeepSeek needs a time-aware price schema before it can be added responsibly.
+5. DeepSeek peak-hour surcharges are not modelled; the calculator assumes off-peak rates.
 6. Quality tiers are provisional heuristics, not proof of model equivalence.
 7. Price changes, contract rates, region, modality, tools and taxes can change actual bills.
 
