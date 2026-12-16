@@ -9,8 +9,7 @@ export function calculateLine(w:Workload):LineResult{
   const baseline=monthly(currentModel,w);
   const eligible=models.filter(m=>
     (m.taskTiers?.[w.task]??0)>=floor[w.quality] &&
-    (m.tasks===undefined || m.tasks.includes(w.task)) &&
-    true
+    (m.tasks===undefined || m.tasks.includes(w.task))
   );
   const sorted=[...eligible].sort((a,b)=>monthly(a,w)-monthly(b,w));
   const recommended=sorted[0]??currentModel;
