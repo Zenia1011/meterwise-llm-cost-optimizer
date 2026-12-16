@@ -23,13 +23,13 @@ export type Intake=z.infer<typeof intakeSchema>;
 const extractedWorkloadSchema=z.object({
   provider:z.string().nullable(),
   modelId:z.string().nullable(),
-  requests:z.number().nullable(),
-  inputTokens:z.number().nullable(),
-  outputTokens:z.number().nullable(),
+  requests:z.number().finite().nonnegative().max(1_000_000_000).nullable(),
+  inputTokens:z.number().finite().nonnegative().max(2_000_000).nullable(),
+  outputTokens:z.number().finite().nonnegative().max(2_000_000).nullable(),
   task:taskSchema.nullable(),
   quality:qualitySchema.nullable(),
-  repeated:z.number().nullable(),
-  batch:z.number().nullable(),
+  repeated:z.number().finite().min(0).max(1).nullable(),
+  batch:z.number().finite().min(0).max(1).nullable(),
   inferred:z.array(z.string()),
   confidence:z.number().min(0).max(1)
 }).strict();
