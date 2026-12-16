@@ -60,4 +60,16 @@ describe('cost engine', () => {
     const result = calculateLine({ ...base, task: 'agentic' });
     expect(result.options.every(model => model.tasks === undefined || model.tasks.includes('agentic'))).toBe(true);
   });
+
+  it('uses the task-specific tier instead of the model global tier', () => {
+    const result = calculateLine({ ...base, task: 'classification', quality: 'frontier' });
+    expect(result.options.every(model => (model.taskTiers?.classification ?? 0) >= 3)).toBe(true);
+    expect(result.options.some(model => model.id === 'claude-sonnet-5-5')).toBe(true);
+  });
+
+  it('does not recommend an economy model for code when no economy tier is listed', () => {
+    const result = calculateLine({ ...base, task: 'code', quality: 'cheapest' });
+    expect(result.options.every(model => (model.taskTiers?.code ?? 0) >= 1)).toBe(true);
+    expect(result.options.some(model => model.id === 'gpt-5.6-luna')).toBe(false);
+  });
 });
