@@ -73,12 +73,13 @@ The catalogue uses GPT-OSS 120B via Groq at input $0.33, cached input $0.17 and 
 
 - Anthropic Message Batches: the official batch documentation describes a 50% discount for supported Claude model input and output tokens. The calculator applies this only to the user-entered batch-eligible traffic share and only to the listed Claude catalogue entries. Check model support and current batch terms before use: https://platform.claude.com/docs/en/build-with-claude/batch-processing
 - Groq Batch API: the official documentation describes 50% lower pricing for supported models, including `openai/gpt-oss-120b`; batch discounts do not stack with prompt caching. The calculator applies the 50% batch rate to the declared eligible share for this Groq model only: https://console.groq.com/docs/batch
+- Groq prompt caching: the official documentation says supported GPT-OSS models receive a 50% discount on successfully cached input tokens, with no additional cache fee. The calculator applies this only when the user enters an observed cache-hit rate, to the repeated-prefix share and only to non-batch traffic: https://console.groq.com/docs/prompt-caching
 - Committed capacity: the calculator applies a flat **20% illustrative discount** to spend remaining after model selection and batch processing, as the assignment's stated scenario assumption. This is not a provider-published universal discount, quote, or guarantee of eligibility.
 
 ## Calculator scope and remaining gaps
 
 1. Current cost formula uses standard input and output prices only.
-2. Cache rates are reference metadata, not applied savings. Repeated-prefix share is not enough to infer cache hits, write frequency, TTL or storage fees; those inputs are not yet collected.
+2. Cache savings are modelled only for Groq GPT-OSS 120B using a user-supplied observed cache-hit rate. Other provider cache write/read semantics are not modelled. Repeated-prefix share alone is not enough to infer cache hits.
 3. Batch savings are calculated only for explicitly supported catalogue models and declared eligible traffic. Request routing remains unmodelled because easy/hard traffic split and fallback rate are not collected. The 20% commitment scenario is an explicit assignment assumption, not a live quote.
 4. Google model IDs, price effective dates and context bands need a full audit.
 5. DeepSeek needs a time-aware price schema before it can be added responsibly.
