@@ -36,7 +36,18 @@ export default async function handler(req, res) {
   const company = typeof body.company === 'string' ? body.company.trim().slice(0, 120) : null;
   const role = ALLOWED_ROLES.includes(body.role) ? body.role : 'other';
   const spendBand = ALLOWED_SPEND.includes(body.spendBand) ? body.spendBand : 'unknown';
-  const reportUrl = typeof body.reportUrl === 'string' && body.reportUrl.startsWith('https://') ? body.reportUrl.slice(0, 2000) : null;
+  let reportUrl = null;
+  if (body.reportUrl !== undefined && body.reportUrl !== null && body.reportUrl !== '') {
+    try {
+      const parsed = new URL(body.reportUrl);
+      const allowedHosts = ['meterwise-llm-cost-optimizer.vercel.app', 'localhost'];
+      const reportId = parsed.searchParams.get('report');
+      if (!allowedHosts.includes(parsed.hostname) || (parsed.protocol !== 'https:' && parsed.hostname !== 'localhost') || !reportId || !/^[0-9a-f-]{36}$/i.test(reportId)) return reply(res, 400, { error: 'Invalid report link.' });
+      reportUrl = parsed.origin + '/?report=' + encodeURIComponent(reportId);
+    } catch { return reply(res, 400, { error: 'Invalid report link.' }); }
+  }
+  if (body.role !== undefined && !ALLOWED_ROLES.includes(body.role)) return reply(res, 400, { error: 'Select a valid role.' });
+  if (body.spendBand !== undefined && !ALLOWED_SPEND.includes(body.spendBand)) return reply(res, 400, { error: 'Select a valid spend range.' });
   if (!EMAIL.test(email) || email.length > 254) return reply(res, 400, { error: 'Enter a valid email address.' });
   const ip = String(req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim();
   try {
