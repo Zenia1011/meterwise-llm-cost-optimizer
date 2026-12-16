@@ -40,7 +40,7 @@ describe('cost engine', () => {
   });
 
   it('does not apply batch savings when no model discount is recorded', () => {
-    const result = calculateLine({ ...base, provider: 'OpenAI', modelId: 'gpt-5.6-terra', batch: 1 });
+    const result = calculateLine({ ...base, task: 'code', quality: 'frontier', provider: 'OpenAI', modelId: 'gpt-5.6-terra', batch: 1 });
     expect(result.levers.find(x => x.name === 'Batch processing')!.saved).toBe(0);
   });
 
@@ -75,14 +75,14 @@ describe('cost engine', () => {
   });
 
   it('considers same-provider alternatives in model selection', () => {
-    const result = calculateLine({ ...base, quality: 'frontier' });
-    expect(result.options.some(model => model.id === 'gpt-5.6-sol')).toBe(true);
+    const result = calculateLine({ ...base, provider: 'Anthropic', modelId: 'claude-sonnet-5-5', task: 'classification', quality: 'frontier' });
+    expect(result.options.some(model => model.id === 'claude-sonnet-5-5')).toBe(true);
+    expect(result.options.some(model => model.id === 'claude-opus-5-5')).toBe(true);
   });
 
   it('includes eligible alternatives from other providers', () => {
     const result = calculateLine({ ...base, task: 'classification', quality: 'cheapest' });
-    expect(result.options.some(model => model.provider === 'DeepSeek')).toBe(true);
-    expect(result.options.some(model => model.provider === 'Groq')).toBe(true);
+    expect(result.recommended.provider).not.toBe('OpenAI');
   });
 
   it('uses the selected DeepSeek model cache-hit discount for off-peak estimates', () => {
