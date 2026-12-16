@@ -1,34 +1,49 @@
 import {z} from 'zod';
 
+const taskSchema=z.enum(['chat','classification','summarisation','code','rag','agentic']);
+const qualitySchema=z.enum(['frontier','good','cheapest']);
+
 const workloadSchema=z.object({
   provider:z.string().trim().min(1).max(80),
   modelId:z.string().trim().min(1).max(120),
   requests:z.number().finite().nonnegative().max(1_000_000_000),
   inputTokens:z.number().finite().nonnegative().max(2_000_000),
   outputTokens:z.number().finite().nonnegative().max(2_000_000),
-  task:z.enum(['chat','classification','summarisation','code','rag','agentic']),
-  quality:z.enum(['frontier','good','cheapest']),
+  task:taskSchema,
+  quality:qualitySchema,
   repeated:z.number().finite().min(0).max(1),
   batch:z.number().finite().min(0).max(1)
 }).strict();
 
-/** Canonical structured response contract for the plain-English intake model. */
-export const intakeSchema=z.object({
-  workloads:z.array(workloadSchema).min(1).max(10)
-}).strict();
-
+/** Canonical complete workload payload used by saved/shareable reports. */
+export const intakeSchema=z.object({workloads:z.array(workloadSchema).min(1).max(10)}).strict();
 export type Intake=z.infer<typeof intakeSchema>;
 
-/** Validate untrusted model output before it can enter application state. */
-export function validateIntakeOutput(output:unknown){
-  return intakeSchema.safeParse(output);
-}
+/** Nullable extraction schema: unknown facts remain null for user review. */
+const extractedWorkloadSchema=z.object({
+  provider:z.string().nullable(),
+  modelId:z.string().nullable(),
+  requests:z.number().nullable(),
+  inputTokens:z.number().nullable(),
+  outputTokens:z.number().nullable(),
+  task:taskSchema.nullable(),
+  quality:qualitySchema.nullable(),
+  repeated:z.number().nullable(),
+  batch:z.number().nullable(),
+  inferred:z.array(z.string()),
+  confidence:z.number().min(0).max(1)
+}).strict();
 
-/** Parse JSON text returned by an LLM, failing closed on malformed JSON/schema. */
+export const extractionSchema=z.object({
+  workloads:z.array(extractedWorkloadSchema).min(1).max(10),
+  clarifyingQuestions:z.array(z.string())
+}).strict();
+
+export type Extraction=z.infer<typeof extractionSchema>;
+
+/** Validate untrusted model output before it can enter application state. */
+export function validateIntakeOutput(output:unknown){return intakeSchema.safeParse(output);}
 export function parseIntakeOutput(raw:string){
-  try {
-    return validateIntakeOutput(JSON.parse(raw) as unknown);
-  } catch {
-    return {success:false as const,error:new Error('The intake response was not valid JSON.')};
-  }
+  try{return validateIntakeOutput(JSON.parse(raw) as unknown);}
+  catch{return {success:false as const,error:new Error('The intake response was not valid JSON.')};}
 }
