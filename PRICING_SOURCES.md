@@ -9,11 +9,11 @@ Official source: https://developers.openai.com/api/docs/pricing
 
 | Model/API ID | Standard input | Standard output | Cached input | 30-minute cache write |
 |---|---:|---:|---:|---:|
-| GPT-5.6 Sol / `gpt-5.6-sol` | $5.00 | $30.00 | $0.50 | $6.25 |
-| GPT-5.6 Terra / `gpt-5.6-terra` | $2.00 | $12.00 | $0.20 | $2.50 |
-| GPT-5.6 Luna / `gpt-5.6-luna` | $0.20 | $1.20 | $0.02 | $0.25 |
+| GPT-5.6 Sol / `gpt-5.6-sol` | $2.50 | $15.00 | $0.25 | $3.125 |
+| GPT-5.6 Terra / `gpt-5.6-terra` | $1.00 | $6.00 | $0.10 | $1.25 |
+| GPT-5.6 Luna / `gpt-5.6-luna` | $0.10 | $0.60 | $0.01 | $0.125 |
 
-The code stores the 30-minute cache-write rate only. The calculator currently charges standard uncached text input/output for OpenAI. It does not apply cached-input, cache-write, batch/flex, speed, background, regional, multimodal, tool or hosted-container pricing.
+The code stores the 30-minute cache-write rate only. The calculator currently charges standard uncached text input/output for OpenAI. Rates above are the standard short-context prices from the official pricing table; long-context, Fast/Ultrafast, Batch/Flex and other execution modes have separate rates. It does not apply cached-input, cache-write, batch/flex, speed, background, regional, multimodal, tool or hosted-container pricing.
 
 ## Anthropic
 
@@ -68,7 +68,7 @@ Official supported models: https://console.groq.com/docs/models
 Official GPT-OSS 120B model page: https://console.groq.com/docs/model/openai/gpt-oss-120b
 Official GPT-OSS 20B model page: https://console.groq.com/docs/model/openai/gpt-oss-20b
 
-The catalogue uses GPT-OSS 120B via Groq at input $0.33, cached input $0.17 and output $0.71 per MTok, and GPT-OSS 20B at input $0.17, cached input $0.09 and output $0.36. Both support Batch API and prompt caching. Confirm current plan eligibility and rate card before relying on the snapshot. Groq is the hosted inference provider; GPT-OSS is the model family.
+The catalogue uses GPT-OSS 120B via Groq at input $0.33 and output $0.71 per MTok, and GPT-OSS 20B at input $0.17 and output $0.36. Groq documents a 50% discount on successfully cached input tokens; the calculator models that as a 50% discount (effective cached rates $0.165 and $0.085 respectively), not as separately published fixed cached-input list prices. Both support Batch API and prompt caching. Confirm current plan eligibility and rate card before relying on the snapshot. Groq is the hosted inference provider; GPT-OSS is the model family.
 
 ## Batch discounts and commitment scenario
 
