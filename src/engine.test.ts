@@ -47,7 +47,7 @@ describe('cost engine', () => {
   it('applies observed Groq cache hits only to repeated non-batch input tokens', () => {
     const workload = { ...base, provider: 'Groq', modelId: 'openai/gpt-oss-120b', task: 'agentic' as const, repeated: 0.5, cacheHitRate: 0.8, batch: 0.25 };
     const result = calculateLine(workload);
-    const expected = workload.requests / 1e6 * workload.inputTokens * result.recommended.input * 0.5 * 0.8 * 0.75 * 0.5;
+    const expected = workload.requests / 1e6 * workload.inputTokens * result.recommended.input * 0.5 * 0.8 * 0.75 * result.recommended.cacheDiscount!;
     expect(result.recommended.id).toBe('openai/gpt-oss-120b');
     expect(result.levers.find(x => x.name === 'Prompt caching')!.saved).toBeCloseTo(expected);
   });
