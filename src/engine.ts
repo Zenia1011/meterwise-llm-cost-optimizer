@@ -22,8 +22,8 @@ export function calculateLine(w:Workload):LineResult{
   const batchSaved=afterDowngrade*Math.min(1,Math.max(0,w.batch))*batchRate;
   const afterBatch=Math.max(0,afterDowngrade-batchSaved);
 
-  // Only Groq GPT-OSS has a cache discount represented as a verified 50%
-  // input-token discount with no separate cache-write fee. Apply it only to
+  // Groq GPT-OSS and DeepSeek have cache discounts represented in the verified
+  // catalogue. Apply each only to
   // repeated-prefix tokens with a user-supplied observed hit rate, and only
   // on non-batch traffic (Groq says the discounts do not stack).
   const cacheRate=recommended.cacheDiscount??0;
@@ -49,7 +49,7 @@ export function calculateLine(w:Workload):LineResult{
 
   const levers=[
     {name:'Model selection',saved:modelSavings,note:'Estimated difference from selecting the lowest-priced catalogue option that meets the provisional task tier. Validate quality with your own evaluations.'},
-    {name:'Prompt caching',saved:cacheSaved,note:cacheRate>0?'Applies the documented 50% Groq cached-input discount only to the repeated-prefix share, measured cache-hit rate and non-batch traffic. Batch and cache discounts are not stacked.':'Not applied: the selected model has no cache discount represented in the verified catalogue.'},
+    {name:'Prompt caching',saved:cacheSaved,note:cacheRate>0?'Applies the provider-specific cached-input discount only to the repeated-prefix share, measured cache-hit rate and non-batch traffic. Batch and cache discounts are not stacked.':'Not applied: the selected model has no cache discount represented in the verified catalogue.'},
     {name:'Batch processing',saved:batchSaved,note:batchRate>0?(`Assumes ${Math.round(w.batch*100)}% of traffic can wait for batch processing and applies the documented ${Math.round(batchRate*100)}% discount to that share.`):'Not applied: no verified batch discount is recorded for the selected model.'},
     {name:'Request routing',saved:routingSaved,note:routingCandidate?'Applies only to the share you explicitly mark as quality-validated for the cheapest task-tier candidate; assumes that share can use the economy model without fallback.':'Not applied: no tier-1 candidate is listed for this task.'},
     {name:'Committed-use discounts',saved:commitmentSaved,note:'Illustrative assignment assumption: flat 20% discount on spend remaining after model selection, batch, measured caching and quality-validated routing. Not a provider quote or confirmed offer.'}
