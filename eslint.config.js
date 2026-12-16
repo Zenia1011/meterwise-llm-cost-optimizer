@@ -1,0 +1,2 @@
+import js from '@eslint/js'; import tseslint from 'typescript-eslint';
+export default tseslint.config({ignores:['dist','node_modules'],files:['**/*.{ts,tsx}'],extends:[js.configs.recommended,...tseslint.configs.recommended],languageOptions:{globals:{console:'readonly',window:'readonly',document:'readonly',localStorage:'readonly',location:'readonly',history:'readonly',navigator:'readonly',crypto:'readonly',URLSearchParams:'readonly',unescape:'readonly',atob:'readonly',btoa:'readonly'}}});
