@@ -14,6 +14,8 @@ export type Model={
   tasks?:Task[];
   /** Provisional task-specific tiers from MODEL_TIERS.md; absent means not shortlisted. */
   taskTiers?:Partial<Record<Task,number>>;
+  /** Verified provider batch discount for this exact model; absent means unsupported/unverified. */
+  batchDiscount?:number;
 };
 export type Workload={
   id:string;
