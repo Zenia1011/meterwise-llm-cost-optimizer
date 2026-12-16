@@ -21,9 +21,9 @@ Official pricing: https://platform.claude.com/docs/en/about-claude/pricing
 
 | Model/API ID | Input | Output | Cache read/hit | 5-minute cache write |
 |---|---:|---:|---:|---:|
-| Claude Opus 5.5 / `claude-opus-5-5` | $4.00 | $20.00 | $0.20 | $5.00 |
-| Claude Sonnet 5.5 / `claude-sonnet-5-5` | $2.00 | $10.00 | $0.10 | $2.50 |
-| Claude Haiku 4.5 / `claude-haiku-4-5` | $1.00 | $5.00 | $0.10 | $1.25 |
+| Claude Opus 5.5 / `claude-opus-5-5` | $2.00 | $10.00 | $0.20 | $5.00 |
+| Claude Sonnet 5.5 / `claude-sonnet-5-5` | $1.00 | $5.00 | $0.10 | $2.50 |
+| Claude Haiku 4.5 / `claude-haiku-4-5` | $0.50 | $2.50 | $0.10 | $1.25 |
 
 The Sonnet catalogue ID was corrected from the erroneous `claude-sonnet-5` to `claude-sonnet-5-5`. Anthropic's cache pricing depends on write TTL and cache-hit conditions; the calculator does not apply it.
 
