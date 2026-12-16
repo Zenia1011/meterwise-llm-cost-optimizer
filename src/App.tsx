@@ -33,7 +33,17 @@ function App(){
   const next=fresh(); if(nums[0])next.requests=nums[0]; if(/classif|tag|extract/i.test(plain))next.task='classification'; if(/summari/i.test(plain))next.task='summarisation'; if(/code/i.test(plain))next.task='code';
   setLines([next]);setNotice('AI intake unavailable; created a local draft instead. Review every field manually.');
  }
- function share(){const payload=btoa(unescape(encodeURIComponent(JSON.stringify(lines))));history.replaceState(null,'',`?report=${payload}`);navigator.clipboard?.writeText(location.href);setNotice('Share URL copied when clipboard permission is available. This demo URL encodes the workload in the address; do not include private data.');}
+ async function share(){
+  try {
+   const response=await fetch('/api/reports',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({workloads:lines})});
+   const result=await response.json();
+   if(!response.ok||!result.id){setNotice(result.error||'Report sharing is not configured.');return}
+   const url=new URL(location.href);url.search='';url.searchParams.set('report',result.id);
+   history.replaceState(null,'',url.toString());
+   await navigator.clipboard?.writeText(url.toString());
+   setNotice('Private-field-free report link copied. Anyone with the link can view its workload details.');
+  } catch {setNotice('Report sharing is unavailable. Configure Supabase report storage first.');}
+ }
  async function saveLead(){
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setNotice('Enter a valid email address.');return}
   try {
@@ -42,7 +52,7 @@ function App(){
    setNotice(result.message||(result.saved?(result.emailSent?'Report request saved and confirmation sent.':'Report request saved.'):(result.error||'Lead capture is unavailable.')));
   } catch {setNotice('Lead capture is unavailable. Your information was not confirmed as saved.');}
  }
- useEffect(()=>{const p=new URLSearchParams(location.search).get('report');if(p){try{const parsed=JSON.parse(decodeURIComponent(escape(atob(p))));const checked=intakeSchema.safeParse({workloads:parsed});if(checked.success)setLines(checked.data.workloads.map((x)=>({...x,id:crypto.randomUUID()})));}catch{/* invalid public link */}}},[]);
+ useEffect(()=>{const id=new URLSearchParams(location.search).get('report');if(id){fetch('/api/reports?id='+encodeURIComponent(id)).then(async response=>{if(!response.ok)throw new Error('Report not found');return response.json()}).then(data=>{const checked=intakeSchema.safeParse({workloads:data.workloads});if(checked.success)setLines(checked.data.workloads.map(x=>({...x,id:crypto.randomUUID()})));else setNotice('This shared report contains invalid data.')}).catch(()=>setNotice('This report link is unavailable or has expired.'));}},[]);
  return <main><nav><div className="brand"><span className="mark">M</span> meterwise</div><span className="navtag">LLM COST OPTIMIZER</span><a href="#how">How it works ↗</a></nav>
  <section className="hero"><div className="eyebrow">YOUR LLM BILL, DECODED</div><h1>Spend less on AI.<br/><em>Keep the quality.</em></h1><p>Model-by-model cost analysis for the workloads you actually run. Find the savings hiding in your API bill.</p><div className="hero-pills"><span>✦ No login required</span><span>◷ Takes 2 minutes</span><span>↗ Shareable report</span></div></section>
  <section className="workspace"><div className="section-head"><div><div className="eyebrow">01 / YOUR WORKLOAD</div><h2>What are you running?</h2><p>Describe it naturally or fill in the details below. Estimates compare standard text input/output token rates only.</p></div><button className="add" onClick={()=>setLines(x=>[...x,fresh()])}>＋ Add workload</button></div>
