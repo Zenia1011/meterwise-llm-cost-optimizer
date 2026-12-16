@@ -15,6 +15,8 @@
 - Added Supabase-backed report/lead endpoints and Resend confirmation-email integration code; deployment secrets and live service setup remain pending.
 - Expanded the deterministic cost engine with task-specific model tiers, supported batch discounts, measured Groq cache-hit savings, quality-validated routing and a clearly labelled 20% commitment scenario.
 - Added the savings contribution chart, spend alerts, Meterline threshold CTA, backwards-compatible saved-workload migration and comparison tradeoff labels.
+- Expanded the model catalogue to six providers, corrected Anthropic list rates, added DeepSeek off-peak pricing/cache handling and Groq GPT-OSS 20B, and removed the provider filter that hid same-provider alternatives.
+- Added report-specific Open Graph/Twitter metadata and SVG preview endpoints, plus API size/URL validation and regression tests.
 - Reconciled Anthropic rates against its current official rate card and documented provider-specific calculator limitations.
 - Created the public GitHub repository and deployed the frontend to Vercel.
 
