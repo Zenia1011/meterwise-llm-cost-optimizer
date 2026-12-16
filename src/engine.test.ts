@@ -14,7 +14,8 @@ const base: Workload = {
   quality: 'good',
   repeated: 0,
   batch: 0,
-  cacheHitRate: 0
+  cacheHitRate: 0,
+  routableShare: 0
 };
 
 describe('cost engine', () => {
