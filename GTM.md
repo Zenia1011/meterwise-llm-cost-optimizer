@@ -13,7 +13,7 @@
 4. Share useful, non-spammy answers in developer communities, linking only where allowed.
 5. Offer a short office-hours session for teams willing to share a redacted workload profile.
 6. Turn repeated questions into FAQ content and improve intake based on observed friction.
-7. Encourage users to share a privacy-safe report link, with a warning that the current demo URL contains its workload payload.
+7. Encourage users to share a privacy-safe report link, with a warning that the share URL is a bearer link to a server-side workload report.
 
 **One distribution advantage only Meterline has.** Meterline can offer a direct follow-on path from a savings report to a committed-capacity quote, because it sells discounted API capacity and operates a routing gateway. Make this optional and transparent; do not imply every workload qualifies or that the prototype has access to Meterline's actual commercial rates.
 
