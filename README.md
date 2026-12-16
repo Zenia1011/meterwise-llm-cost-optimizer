@@ -42,7 +42,7 @@ Five explicit trade-offs:
 4. **Sequential savings:** model selection is calculated first, verified batch discounts apply only to the declared eligible share, measured Groq/DeepSeek cache hits apply only to repeated-prefix tokens outside batch traffic, and routing applies only to the user-declared quality-validated share. The assignment's hypothetical 20% commitment assumption applies last.
 5. **Provisional quality tiers:** provide a useful shortlist while clearly labelling it unvalidated; do not claim benchmark equivalence.
 
-See [CUSTOMER_INTERVIEW_GUIDE.md](CUSTOMER_INTERVIEW_GUIDE.md), [ARCHITECTURE.md](ARCHITECTURE.md), [PRICING_SOURCES.md](PRICING_SOURCES.md), [MODEL_TIERS.md](MODEL_TIERS.md), [PROMPTS.md](PROMPTS.md), [TESTS.md](TESTS.md), and [BUILD_LOG.md](BUILD_LOG.md).
+See [DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md), [CUSTOMER_INTERVIEW_GUIDE.md](CUSTOMER_INTERVIEW_GUIDE.md), [ARCHITECTURE.md](ARCHITECTURE.md), [PRICING_SOURCES.md](PRICING_SOURCES.md), [MODEL_TIERS.md](MODEL_TIERS.md), [PROMPTS.md](PROMPTS.md), [TESTS.md](TESTS.md), and [BUILD_LOG.md](BUILD_LOG.md).
 
 ## Submission integrity
 Customer interviews, personal retrospective, actual hours worked and day-by-day progress must be completed by the author using genuine evidence. Do not invent quotes, hours, experiments or customer outcomes. Compare the repository with the original assignment brief before submission.
