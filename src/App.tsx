@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useState} from 'react'; import {models} from './data'; import {calculateLine,money} from './engine'; import type {Workload,Task,Quality} from './types'; import {intakeSchema} from './validate';
+import {useEffect,useMemo,useState} from 'react'; import {models} from './data'; import {calculateLine,money} from './engine'; import type {Workload,Task,Quality} from './types'; import {intakeSchema,extractionSchema} from './validate';
 const fresh=():Workload=>({id:crypto.randomUUID(),provider:'OpenAI',modelId:'gpt-5.6-terra',requests:100000,inputTokens:1200,outputTokens:300,task:'chat',quality:'good',repeated:.3,batch:.2});
 const tasks:Task[]=['chat','classification','summarisation','code','rag','agentic'];
 function App(){
@@ -8,17 +8,38 @@ function App(){
  const results=useMemo(()=>lines.map(calculateLine),[lines]);
  const total=results.reduce((s,r)=>s+r.current,0), optimized=results.reduce((s,r)=>s+r.optimized,0), saved=total-optimized;
  function patch(id:string,p:Partial<Workload>){setLines(old=>old.map(x=>x.id===id?{...x,...p}:x))}
- function parsePlain(){ // Safe deterministic fallback parser; LLM endpoint can be configured later.
-  const nums=[...plain.matchAll(/[\d,.]+\s*(?:k|m)?/gi)].map(m=>{let n=parseFloat(m[0].replace(/,/g,''));if(/m/i.test(m[0]))n*=1e6;else if(/k/i.test(m[0]))n*=1e3;return n});
+ async function parsePlain(){
+  try {
+   const response=await fetch('/api/intake',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:plain})});
+   if(response.ok){
+    const parsed=extractionSchema.safeParse(await response.json());
+    if(parsed.success){
+     const drafts=parsed.data.workloads.map(item=>{
+      const fallback=fresh();
+      const provider=item.provider&&models.some(m=>m.provider===item.provider)?item.provider:fallback.provider;
+      const candidates=models.filter(m=>m.provider===provider);
+      const selected=candidates.find(m=>m.id===item.modelId)??candidates[0]??models[0];
+      return {...fallback,provider,modelId:selected.id,requests:item.requests??fallback.requests,inputTokens:item.inputTokens??fallback.inputTokens,outputTokens:item.outputTokens??fallback.outputTokens,task:item.task??fallback.task,quality:item.quality??fallback.quality,repeated:item.repeated??fallback.repeated,batch:item.batch??fallback.batch};
+     });
+     setLines(drafts);
+     const inferred=parsed.data.workloads.flatMap(x=>x.inferred);
+     const questions=parsed.data.clarifyingQuestions;
+     setNotice('AI draft created. Review all values before using the estimate.'+(inferred.length?' Inferred fields: '+[...new Set(inferred)].join(', ')+'.':'')+(questions.length?' Clarify: '+questions.join(' '):''));
+     return;
+    }
+   }
+  } catch {/* deterministic fallback below */}
+  const nums=[...plain.matchAll(/[0-9,.]+[ ]*(?:k|m)?/gi)].map(m=>{let n=parseFloat(m[0].replace(/,/g,''));if(/m/i.test(m[0]))n*=1e6;else if(/k/i.test(m[0]))n*=1e3;return n});
   const next=fresh(); if(nums[0])next.requests=nums[0]; if(/classif|tag|extract/i.test(plain))next.task='classification'; if(/summari/i.test(plain))next.task='summarisation'; if(/code/i.test(plain))next.task='code';
-  setLines([next]);setNotice('Draft created using simple local parsing. Review every inferred value; no LLM was called.');}
+  setLines([next]);setNotice('AI intake unavailable; created a local draft instead. Review every field manually.');
+ }
  function share(){const payload=btoa(unescape(encodeURIComponent(JSON.stringify(lines))));history.replaceState(null,'',`?report=${payload}`);navigator.clipboard?.writeText(location.href);setNotice('Share URL copied when clipboard permission is available. This demo URL encodes the workload in the address; do not include private data.');}
  function saveLead(){if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setNotice('Enter a valid email address.');return}setNotice('Lead capture is in demo mode. Configure a backend before collecting real emails.');}
  useEffect(()=>{const p=new URLSearchParams(location.search).get('report');if(p){try{const parsed=JSON.parse(decodeURIComponent(escape(atob(p))));const checked=intakeSchema.safeParse({workloads:parsed});if(checked.success)setLines(checked.data.workloads.map((x)=>({...x,id:crypto.randomUUID()})));}catch{/* invalid public link */}}},[]);
  return <main><nav><div className="brand"><span className="mark">M</span> meterwise</div><span className="navtag">LLM COST OPTIMIZER</span><a href="#how">How it works ↗</a></nav>
  <section className="hero"><div className="eyebrow">YOUR LLM BILL, DECODED</div><h1>Spend less on AI.<br/><em>Keep the quality.</em></h1><p>Model-by-model cost analysis for the workloads you actually run. Find the savings hiding in your API bill.</p><div className="hero-pills"><span>✦ No login required</span><span>◷ Takes 2 minutes</span><span>↗ Shareable report</span></div></section>
  <section className="workspace"><div className="section-head"><div><div className="eyebrow">01 / YOUR WORKLOAD</div><h2>What are you running?</h2><p>Describe it naturally or fill in the details below. Estimates compare standard text input/output token rates only.</p></div><button className="add" onClick={()=>setLines(x=>[...x,fresh()])}>＋ Add workload</button></div>
- <div className="plain"><label htmlFor="plain">PLAIN-ENGLISH INTAKE <span>OPTIONAL</span></label><textarea id="plain" value={plain} onChange={e=>setPlain(e.target.value)} placeholder="e.g. We run a support bot, 80k chats/month, around 2k input and 400 output tokens. 30% shared system prompt..."/><button onClick={parsePlain} disabled={!plain.trim()}>Create draft from description →</button><small>Local draft parser only. Confirm inferred fields; connect a server-side LLM for structured AI extraction.</small></div>
+ <div className="plain"><label htmlFor="plain">PLAIN-ENGLISH INTAKE <span>OPTIONAL</span></label><textarea id="plain" value={plain} onChange={e=>setPlain(e.target.value)} placeholder="e.g. We run a support bot, 80k chats/month, around 2k input and 400 output tokens. 30% shared system prompt..."/><button onClick={parsePlain} disabled={!plain.trim()}>Create draft from description →</button><small>AI extraction when server credentials are configured; otherwise uses a local draft fallback. Confirm every inferred field.</small></div>
  {lines.map((w,i)=><article className="workload" key={w.id}><div className="workload-top"><b>Workload {String(i+1).padStart(2,'0')}</b>{lines.length>1&&<button className="remove" onClick={()=>setLines(x=>x.filter(y=>y.id!==w.id))}>Remove ×</button>}</div><div className="fields">
  <Field label="PROVIDER"><select value={w.provider} onChange={e=>{const p=e.target.value;const m=models.find(x=>x.provider===p)!;patch(w.id,{provider:p,modelId:m.id})}}>{[...new Set(models.map(m=>m.provider))].map(p=><option key={p}>{p}</option>)}</select></Field>
  <Field label="CURRENT MODEL"><select value={w.modelId} onChange={e=>patch(w.id,{modelId:e.target.value,provider:models.find(m=>m.id===e.target.value)!.provider})}>{models.filter(m=>m.provider===w.provider).map(m=><option value={m.id} key={m.id}>{m.name}</option>)}</select></Field>
