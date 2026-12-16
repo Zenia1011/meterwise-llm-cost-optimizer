@@ -1,6 +1,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { calculateLine } from './engine';
+import { models } from './data';
 import type { Workload } from './types';
 
 const base: Workload = {
@@ -19,6 +20,14 @@ const base: Workload = {
 };
 
 describe('cost engine', () => {
+  it('keeps every declared task tier eligible in the model task list', () => {
+    for (const model of models) {
+      for (const task of Object.keys(model.taskTiers ?? {})) {
+        expect(model.tasks === undefined || model.tasks.includes(task)).toBe(true);
+      }
+    }
+  });
+
   it('calculates a positive baseline', () => {
     expect(calculateLine(base).current).toBeGreaterThan(0);
   });
