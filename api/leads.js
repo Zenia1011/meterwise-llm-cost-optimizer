@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ALLOWED_SPEND = ['under-50','50-250','250-1000','1000-5000','5000-20000','over-20000','unknown'];
 const ALLOWED_ROLES = ['founder','engineering','product','finance','other'];
@@ -39,7 +40,8 @@ export default async function handler(req, res) {
   if (!EMAIL.test(email) || email.length > 254) return reply(res, 400, { error: 'Enter a valid email address.' });
   const ip = String(req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim();
   try {
-    const count = await increment('meterwise:lead:' + new Date().toISOString().slice(0, 10) + ':' + ip);
+    const ipHash = createHash('sha256').update(ip).digest('hex');
+    const count = await increment('meterwise:lead:' + new Date().toISOString().slice(0, 10) + ':' + ipHash);
     if (count > 5) return reply(res, 429, { error: 'Daily lead submission limit reached.' });
   } catch { return reply(res, 503, { error: 'Lead capture temporarily unavailable.' }); }
   const record = { email, company, role, spend_band: spendBand, report_url: reportUrl, source: 'meterwise', created_at: new Date().toISOString() };
