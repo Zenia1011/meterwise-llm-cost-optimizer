@@ -16,7 +16,7 @@ Meterwise is a React + TypeScript prototype that estimates monthly text-token AP
 - 36 automated tests across the cost engine (including task-specific tier filtering), input schemas and serverless API validation, plus TypeScript checks and production build.
 
 ## Important limitations
-- Prices are dated standard text-token list rates checked on 2026-12-16, not a live provider quote or a full invoice estimate. Context-length bands, non-Groq cache writes/hits, region, modalities, tools and contract terms are not fully modelled. Batch discounts are applied only to supported Claude/Groq catalogue models and the declared eligible traffic share.
+- Prices are dated standard text-token list rates checked on 2026-12-16, not a live provider quote or a full invoice estimate. Context-length bands, non-catalogue cache writes/hits, region, modalities, tools and contract terms are not fully modelled. Batch discounts are applied only to supported Claude/Groq catalogue models and the declared eligible traffic share.
 - The recommendation tier is a provisional heuristic, not evidence that models are quality-equivalent. Run task-specific evaluations before switching.
 - The calculator estimates task-tier model selection, documented batch discounts for supported Claude/Groq models, and a clearly labelled 20% committed-capacity scenario applied sequentially. Prompt caching is calculated for Groq GPT-OSS 20B/120B and DeepSeek using an observed cache-hit rate supplied by the user; other providers' cache-write semantics remain unmodelled. DeepSeek prices assume off-peak traffic; peak-hour surcharges are not modelled. Routing savings apply only to a user-entered traffic share explicitly marked as quality-validated for the cheapest task-tier model; no split is guessed.
 - AI intake requires the Vercel environment variables below and fails closed to local/manual input if unavailable.
@@ -39,7 +39,7 @@ Five explicit trade-offs:
 1. **Serverless backend:** keep the frontend static while isolating LLM extraction, report persistence and lead capture in Vercel functions; external credentials and database setup remain deployment prerequisites.
 2. **Deterministic calculator:** keep pricing arithmetic explainable and testable; do not let an LLM invent costs or savings.
 3. **Manual/local intake fallback:** preserve usability if the LLM provider or rate limiter is unavailable; only configured deployments use server-side structured extraction.
-4. **Sequential savings:** model selection is calculated first, verified batch discounts apply only to the declared eligible share, measured Groq cache hits apply only to repeated-prefix tokens outside batch traffic, and routing applies only to the user-declared quality-validated share. The assignment's hypothetical 20% commitment assumption applies last.
+4. **Sequential savings:** model selection is calculated first, verified batch discounts apply only to the declared eligible share, measured Groq/DeepSeek cache hits apply only to repeated-prefix tokens outside batch traffic, and routing applies only to the user-declared quality-validated share. The assignment's hypothetical 20% commitment assumption applies last.
 5. **Provisional quality tiers:** provide a useful shortlist while clearly labelling it unvalidated; do not claim benchmark equivalence.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md), [PRICING_SOURCES.md](PRICING_SOURCES.md), [MODEL_TIERS.md](MODEL_TIERS.md), [PROMPTS.md](PROMPTS.md), [TESTS.md](TESTS.md), and [BUILD_LOG.md](BUILD_LOG.md).
