@@ -57,7 +57,7 @@ function json(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
-module.exports = async function handler(req, res) {
+export default async function handler(req, res) {
   if (req.method !== "POST") return json(res, 405, { error: "Method not allowed." });
   if (!process.env.OPENAI_API_KEY) return json(res, 503, { error: "AI intake is not configured. Use the manual workload form." });
 
