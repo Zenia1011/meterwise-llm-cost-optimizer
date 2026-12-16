@@ -13,7 +13,7 @@ Official source: https://developers.openai.com/api/docs/pricing
 | GPT-5.6 Terra / `gpt-5.6-terra` | $2.00 | $12.00 | $0.20 | $2.50 |
 | GPT-5.6 Luna / `gpt-5.6-luna` | $0.20 | $1.20 | $0.02 | $0.25 |
 
-The code stores the 30-minute cache-write rate only. The calculator currently charges standard uncached text input/output. It does not apply cached-input, cache-write, batch/flex, speed, background, regional, multimodal, tool or hosted-container pricing.
+The code stores the 30-minute cache-write rate only. The calculator currently charges standard uncached text input/output for OpenAI. It does not apply cached-input, cache-write, batch/flex, speed, background, regional, multimodal, tool or hosted-container pricing.
 
 ## Anthropic
 
@@ -31,7 +31,7 @@ Claude Haiku 5.5 prices shown with * apply to prompts up to 100K tokens; larger 
 
 Official pricing: https://ai.google.dev/gemini-api/docs/pricing
 
-The catalogue contains Gemini 3.6 Flash, Gemini 3.5 Flash, Gemini 3.5 Flash-Lite and Gemini 3.1 Flash-Lite. The rates below are standard paid-tier text token rates, USD per 1M tokens, using global pricing and prompts within the applicable context band. Gemini 3.6 Flash has a promotional price through 2026-12-31; the published price increases from 2027-01-01. The calculator does not model region uplifts, >200K input bands, batch/flex rates, audio/image/video tokens or cache storage fees. Verify current API IDs and project eligibility before purchasing.
+The catalogue contains Gemini 3.6 Flash, Gemini 3.5 Flash, Gemini 3.5 Flash-Lite and Gemini 3.1 Flash-Lite. The values below are the calculator's current snapshot, but Google API vs Vertex AI rate cards and promotional pricing need reconciliation; treat Google recommendations as provisional until that audit is complete. Gemini 3.6 Flash has a promotional price through 2026-12-31; the published price increases from 2027-01-01. The calculator does not model region uplifts, >200K input bands, batch/flex rates, audio/image/video tokens or cache storage fees. Verify current API IDs and project eligibility before purchasing.
 
 | Model/API ID | Input | Output | Cached input |
 |---|---:|---:|---:|
@@ -74,7 +74,7 @@ The catalogue uses GPT-OSS 120B via Groq at input $0.33, cached input $0.17 and 
 
 - Anthropic Message Batches: the official batch documentation describes a 50% discount for supported Claude model input and output tokens. The calculator applies this only to the user-entered batch-eligible traffic share and only to the listed Claude catalogue entries. Check model support and current batch terms before use: https://platform.claude.com/docs/en/build-with-claude/batch-processing
 - Groq Batch API: the official documentation describes 50% lower pricing for supported models, including `openai/gpt-oss-120b`; batch discounts do not stack with prompt caching. The calculator applies the 50% batch rate to the declared eligible share for the listed GPT-OSS models: https://console.groq.com/docs/batch
-- Groq prompt caching: the official documentation says supported GPT-OSS models receive a 50% discount on successfully cached input tokens, with no additional cache fee. The calculator applies this only when the user enters an observed cache-hit rate, to the repeated-prefix share and only to non-batch traffic: https://console.groq.com/docs/prompt-caching
+- Groq prompt caching: the official documentation says supported GPT-OSS models receive a 50% discount on successfully cached input tokens, with no additional cache fee. The calculator applies provider-specific cache discounts only when the user enters an observed cache-hit rate, to the repeated-prefix share and only to non-batch traffic: https://console.groq.com/docs/prompt-caching
 - Committed capacity: the calculator applies a flat **20% illustrative discount** to spend remaining after model selection and batch processing, as the assignment's stated scenario assumption. This is not a provider-published universal discount, quote, or guarantee of eligibility.
 
 ## Calculator scope and remaining gaps
