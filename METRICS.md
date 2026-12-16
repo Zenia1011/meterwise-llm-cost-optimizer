@@ -4,7 +4,7 @@
 
 ## Three input metrics
 1. **Workload completion rate:** visitors who finish a valid workload divided by visitors who start. Segment by device and whether the visitor uses manual entry or the text intake.
-2. **Share/save intent rate:** completed reports where a user copies a share URL or voluntarily requests an email save. Separate copy-link clicks from successful server-side saves; the current prototype only supports the former reliably.
+2. **Share/save intent rate:** completed reports where a user copies a share URL or voluntarily requests an email save. Separate copy-link clicks from successful server-side saves; the current build supports server-side report creation when Supabase is configured.
 3. **Qualified report rate:** completed reports whose estimated spend and workload volume meet a sales-defined qualification threshold. Define that threshold with Meterline sales before instrumenting it.
 
 ## First instrumentation
