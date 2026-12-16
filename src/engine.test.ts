@@ -55,4 +55,9 @@ describe('cost engine', () => {
   it('returns at most three comparison options', () => {
     expect(calculateLine(base).options.length).toBeLessThanOrEqual(3);
   });
+
+  it('filters recommendations using the workload task fit', () => {
+    const result = calculateLine({ ...base, task: 'agentic' });
+    expect(result.options.every(model => model.tasks === undefined || model.tasks.includes('agentic'))).toBe(true);
+  });
 });
