@@ -23,7 +23,7 @@ describe('cost engine', () => {
   it('keeps every declared task tier eligible in the model task list', () => {
     for (const model of models) {
       for (const task of Object.keys(model.taskTiers ?? {})) {
-        expect(model.tasks === undefined || model.tasks.includes(task)).toBe(true);
+        expect(model.tasks === undefined || model.tasks.includes(task as import('./types').Task)).toBe(true);
       }
     }
   });
