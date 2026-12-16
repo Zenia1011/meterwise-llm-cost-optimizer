@@ -45,14 +45,22 @@ function App(){
   } catch {setNotice('Report sharing is unavailable. Configure Supabase report storage first.');}
  }
  async function saveLead(){
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setNotice('Enter a valid email address.');return}
+  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){setNotice('Enter a valid email address.');return}
   try {
-   const response=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,company,role,spendBand,reportUrl:location.href})});
+   let reportId=new URLSearchParams(location.search).get('report');
+   if(!reportId){
+    const reportResponse=await fetch('/api/reports',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({workloads:lines})});
+    const reportData=await reportResponse.json();
+    if(!reportResponse.ok||!reportData.id){setNotice(reportData.error||'Could not create a shareable report.');return}
+    reportId=reportData.id;
+    const reportUrl=new URL(location.href);reportUrl.search='';reportUrl.searchParams.set('report',reportId);history.replaceState(null,'',reportUrl.toString());
+   }
+   const reportUrl=new URL(location.href);reportUrl.search='';reportUrl.searchParams.set('report',reportId);
+   const response=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,company,role,spendBand,reportUrl:reportUrl.toString()})});
    const result=await response.json();
-   setNotice(result.message||(result.saved?(result.emailSent?'Report request saved and confirmation sent.':'Report request saved.'):(result.error||'Lead capture is unavailable.')));
+   setNotice(result.message||(result.saved?(result.emailSent?'Report saved and confirmation email sent.':'Report saved; confirmation email was not sent.'):(result.error||'Lead capture is unavailable.')));
   } catch {setNotice('Lead capture is unavailable. Your information was not confirmed as saved.');}
  }
- useEffect(()=>{const id=new URLSearchParams(location.search).get('report');if(id){fetch('/api/reports?id='+encodeURIComponent(id)).then(async response=>{if(!response.ok)throw new Error('Report not found');return response.json()}).then(data=>{const checked=intakeSchema.safeParse({workloads:data.workloads});if(checked.success)setLines(checked.data.workloads.map(x=>({...x,id:crypto.randomUUID()})));else setNotice('This shared report contains invalid data.')}).catch(()=>setNotice('This report link is unavailable or has expired.'));}},[]);
  return <main><nav><div className="brand"><span className="mark">M</span> meterwise</div><span className="navtag">LLM COST OPTIMIZER</span><a href="#how">How it works ↗</a></nav>
  <section className="hero"><div className="eyebrow">YOUR LLM BILL, DECODED</div><h1>Spend less on AI.<br/><em>Keep the quality.</em></h1><p>Model-by-model cost analysis for the workloads you actually run. Find the savings hiding in your API bill.</p><div className="hero-pills"><span>✦ No login required</span><span>◷ Takes 2 minutes</span><span>↗ Shareable report</span></div></section>
  <section className="workspace"><div className="section-head"><div><div className="eyebrow">01 / YOUR WORKLOAD</div><h2>What are you running?</h2><p>Describe it naturally or fill in the details below. Estimates compare standard text input/output token rates only.</p></div><button className="add" onClick={()=>setLines(x=>[...x,fresh()])}>＋ Add workload</button></div>
