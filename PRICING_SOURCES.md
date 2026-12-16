@@ -33,7 +33,14 @@ Official pricing: https://ai.google.dev/gemini-api/docs/pricing
 
 The catalogue contains Gemini 3.6 Flash, Gemini 3.5 Flash, Gemini 3.5 Flash-Lite and Gemini 3.1 Flash-Lite. The rates below are standard paid-tier text token rates, USD per 1M tokens, using global pricing and prompts within the applicable context band. Gemini 3.6 Flash has a promotional price through 2026-12-31; the published price increases from 2027-01-01. The calculator does not model region uplifts, >200K input bands, batch/flex rates, audio/image/video tokens or cache storage fees. Verify current API IDs and project eligibility before purchasing.
 
-| Model/API ID | Input | Output | Cached input |\n|---|---:|---:|---:|\n| Gemini 3.6 Flash / `gemini-3.6-flash` | $0.75 | $3.75 | $0.075 |\n| Gemini 3.5 Flash / `gemini-3.5-flash` | $1.50 | $9.00 | $0.15 |\n| Gemini 3.5 Flash-Lite / `gemini-3.5-flash-lite` | $0.30 | $2.50 | $0.03 |\n| Gemini 3.1 Flash-Lite / `gemini-3.1-flash-lite` | $0.25 | $1.50 | $0.025 |\n\nSource: [Google Cloud Model Garden pricing](https://cloud.google.com/model-garden/pricing) and [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing). Gemini 3.6 Flash is $0.75/$3.75 through 2026-12-31 and scheduled to become $1.50/$7.50 on 2027-01-01.
+| Model/API ID | Input | Output | Cached input |
+|---|---:|---:|---:|
+| Gemini 3.6 Flash / `gemini-3.6-flash` | $0.75 | $3.75 | $0.075 |
+| Gemini 3.5 Flash / `gemini-3.5-flash` | $1.50 | $9.00 | $0.15 |
+| Gemini 3.5 Flash-Lite / `gemini-3.5-flash-lite` | $0.30 | $2.50 | $0.03 |
+| Gemini 3.1 Flash-Lite / `gemini-3.1-flash-lite` | $0.25 | $1.50 | $0.025 |
+
+Source: [Google Cloud Model Garden pricing](https://cloud.google.com/model-garden/pricing) and [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing). Gemini 3.6 Flash is $0.75/$3.75 through 2026-12-31 and scheduled to become $1.50/$7.50 on 2027-01-01.
 
 ## Mistral
 
@@ -62,11 +69,17 @@ Official GPT-OSS 120B model page: https://console.groq.com/docs/model/openai/gpt
 
 The catalogue uses GPT-OSS 120B via Groq at input $0.33, cached input $0.17 and output $0.71 per MTok. Confirm current plan eligibility and rate card before relying on the snapshot. Groq is the hosted inference provider; GPT-OSS is the model family.
 
+## Batch discounts and commitment scenario
+
+- Anthropic Message Batches: the official batch documentation describes a 50% discount for supported Claude model input and output tokens. The calculator applies this only to the user-entered batch-eligible traffic share and only to the listed Claude catalogue entries. Check model support and current batch terms before use: https://platform.claude.com/docs/en/build-with-claude/batch-processing
+- Groq Batch API: the official documentation describes 50% lower pricing for supported models, including `openai/gpt-oss-120b`; batch discounts do not stack with prompt caching. The calculator applies the 50% batch rate to the declared eligible share for this Groq model only: https://console.groq.com/docs/batch
+- Committed capacity: the calculator applies a flat **20% illustrative discount** to spend remaining after model selection and batch processing, as the assignment's stated scenario assumption. This is not a provider-published universal discount, quote, or guarantee of eligibility.
+
 ## Calculator scope and remaining gaps
 
 1. Current cost formula uses standard input and output prices only.
-2. Cache rates are reference metadata, not applied savings. Provider cache semantics differ.
-3. Batch, routing and committed-use savings are not calculated. They remain zero rather than fabricated.
+2. Cache rates are reference metadata, not applied savings. Repeated-prefix share is not enough to infer cache hits, write frequency, TTL or storage fees; those inputs are not yet collected.
+3. Batch savings are calculated only for explicitly supported catalogue models and declared eligible traffic. Request routing remains unmodelled because easy/hard traffic split and fallback rate are not collected. The 20% commitment scenario is an explicit assignment assumption, not a live quote.
 4. Google model IDs, price effective dates and context bands need a full audit.
 5. DeepSeek needs a time-aware price schema before it can be added responsibly.
 6. Quality tiers are provisional heuristics, not proof of model equivalence.
