@@ -51,7 +51,7 @@ export default async function handler(req, res) {
       const allowedHosts = ['meterwise-llm-cost-optimizer.vercel.app', 'localhost'];
       const reportId = parsed.searchParams.get('report');
       if (!allowedHosts.includes(parsed.hostname) || (parsed.protocol !== 'https:' && !(parsed.protocol === 'http:' && parsed.hostname === 'localhost')) || !reportId || !/^[0-9a-f-]{36}$/i.test(reportId)) return reply(res, 400, { error: 'Invalid report link.' });
-      reportUrl = parsed.origin + '/?report=' + encodeURIComponent(reportId);
+      reportUrl = parsed.origin + '/api/share?report=' + encodeURIComponent(reportId);
     } catch { return reply(res, 400, { error: 'Invalid report link.' }); }
   }
   if (body.role !== undefined && !ALLOWED_ROLES.includes(body.role)) return reply(res, 400, { error: 'Select a valid role.' });
