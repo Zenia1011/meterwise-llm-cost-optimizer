@@ -13,7 +13,7 @@ flowchart TD
  API --> LLM[OpenAI Responses API structured output]
  API --> VALID[Server-side response validation]
  VALID --> UI
- UI -. future .-> DB[(Supabase/Postgres reports and leads)]
+ UI --> REPORTS[POST/GET api/reports]\n REPORTS --> DB[(Supabase reports table)]\n UI --> LEADS[POST api/leads]\n LEADS --> DB2[(Supabase leads table)]
  UI -. future .-> MAIL[Resend transactional email]
 ```
 
@@ -22,10 +22,10 @@ The React client stores draft workloads in localStorage and validates public rep
 
 The optional Vercel serverless endpoint accepts at most 4,000 characters, applies a per-IP and global daily request limit through Upstash Redis, and calls the OpenAI Responses API with a strict JSON Schema. Unknown facts remain null; inferred fields and clarification questions are returned for review. The client validates the extraction again, maps missing values to editable defaults, and keeps the local parser as a fallback. The endpoint uses `store:false`, a 12-second timeout and a 700-token output ceiling.
 
-The endpoint is not active until the deployment owner configures `OPENAI_API_KEY`, `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in Vercel. If Redis is unavailable, the function fails closed and the manual/local fallback remains available.
+AI intake is not active until the deployment owner configures `OPENAI_API_KEY`, `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in Vercel. Lead storage additionally requires Supabase URL/service-role key, Resend API key and verified sender address. Run both SQL files in `supabase/` first. If Redis is unavailable, the function fails closed and the manual/local fallback remains available.
 
 ## Stack choice
-React, TypeScript and Vite keep the interface lightweight. Vercel Functions provide a small server-side boundary without exposing provider credentials. Zod validates untrusted extraction and share payloads. Vitest covers deterministic calculations and schema behavior. A production lead/report backend should use Supabase Postgres and Resend for transactional email.
+React, TypeScript and Vite keep the interface lightweight. Vercel Functions provide a small server-side boundary without exposing provider credentials. Zod validates untrusted extraction and share payloads. Vitest covers deterministic calculations and schema behavior. Lead capture uses a serverless endpoint, Supabase Postgres and Resend; public report links use a separate table containing workload data only. Public links are bearer URLs and should not contain sensitive workloads.
 
 ## Cost, abuse and latency bounds
 - Intake text: maximum 4,000 characters.
