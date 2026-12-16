@@ -16,7 +16,7 @@ Meterwise is a React + TypeScript prototype that estimates monthly text-token AP
 - 29 automated tests across the cost engine (including task-specific tier filtering), input schemas and serverless API validation, plus TypeScript checks and production build.
 
 ## Important limitations
-- Prices are dated standard text-token list rates checked on 2026-12-16, not a live provider quote or a full invoice estimate. Context-length bands, cached tokens, batch/priority processing, region, modalities, tools and contract terms are not fully modelled.
+- Prices are dated standard text-token list rates checked on 2026-12-16, not a live provider quote or a full invoice estimate. Context-length bands, cache writes/hits, region, modalities, tools and contract terms are not fully modelled. Batch discounts are applied only to supported Claude/Groq catalogue models and the declared eligible traffic share.
 - The recommendation tier is a provisional heuristic, not evidence that models are quality-equivalent. Run task-specific evaluations before switching.
 - The calculator estimates task-tier model selection, documented batch discounts for supported Claude/Groq models, and a clearly labelled 20% committed-capacity scenario applied sequentially. Prompt caching and request routing remain unmodelled; repeated-prefix share alone is insufficient to estimate cache hits, and routing needs an easy/hard traffic split.
 - AI intake requires the Vercel environment variables below and fails closed to local/manual input if unavailable.
