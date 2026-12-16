@@ -43,7 +43,7 @@ export function calculateLine(w:Workload):LineResult{
   const afterRouting=Math.max(0,afterCache-routingSaved);
 
   // Assignment scenario: assume a flat 20% committed-capacity discount on
-  // spend remaining after model selection and batch. This is hypothetical,
+  // spend remaining after model selection, batch, measured caching and quality-validated routing. This is hypothetical,
   // not a quote or a claim of provider eligibility.
   const commitmentSaved=afterRouting*.2;
   const optimized=Math.max(0,afterRouting-commitmentSaved);
