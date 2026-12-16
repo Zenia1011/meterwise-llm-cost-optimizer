@@ -22,6 +22,13 @@ async function rateLimit(req) {
   const result = await response.json();
   return Number(result?.[0]?.result || 0);
 }
+function bodyWithinLimit(req, maxBytes) {
+  const declared = Number(req.headers?.['content-length'] || 0);
+  if (Number.isFinite(declared) && declared > maxBytes) return false;
+  try { return Buffer.byteLength(typeof req.body === 'string' ? req.body : JSON.stringify(req.body ?? {}), 'utf8') <= maxBytes; }
+  catch { return false; }
+}
+
 function config() {
   const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env;
   if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) throw new Error('Report storage is not configured.');
@@ -65,6 +72,7 @@ export default async function handler(req, res) {
   let db;
   try { db = config(); } catch { return reply(res, 503, { error: 'Report sharing is not configured.' }); }
   if (req.method === 'POST') {
+    if (!bodyWithinLimit(req, 16_000)) return reply(res, 413, { error: 'Report payload is too large.' });
     const body = typeof req.body === 'string' ? (() => { try { return JSON.parse(req.body); } catch { return null; } })() : req.body;
     if (!body || !validWorkloads(body.workloads)) return reply(res, 400, { error: 'Invalid report payload.' });
     try {
