@@ -58,7 +58,7 @@ function App(){
    const result=await response.json();
    if(!response.ok||!result.id){setNotice(result.error||'Report sharing is not configured.');return}
    const url=new URL('/api/share',location.origin);url.searchParams.set('report',result.id);
-   history.replaceState(null,'',url.toString());
+   const appUrl=new URL('/',location.origin);appUrl.searchParams.set('report',result.id);history.replaceState(null,'',appUrl.toString());
    await navigator.clipboard?.writeText(url.toString());
    setNotice('Private-field-free report link copied. Anyone with the link can view its workload details.');
   } catch {setNotice('Report sharing is unavailable. Configure Supabase report storage first.');}
