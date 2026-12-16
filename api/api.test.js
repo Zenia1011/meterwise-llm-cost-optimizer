@@ -9,6 +9,27 @@ function responseMock() {
 afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 
 describe('serverless API validation and persistence', () => {
+  it('rejects oversized report payloads before storage access', async () => {
+    const res = responseMock();
+    await reportsHandler({ method: 'POST', headers: { 'content-length': '20000' }, body: { workloads: [] } }, res);
+    expect(res.statusCode).toBe(413);
+  });
+
+  it('rejects oversized lead payloads before storage access', async () => {
+    const res = responseMock();
+    await leadsHandler({ method: 'POST', headers: { 'content-length': '5000' }, body: {} }, res);
+    expect(res.statusCode).toBe(413);
+  });
+
+  it('rejects non-HTTP localhost report links', async () => {
+    vi.stubEnv('SUPABASE_URL', 'https://db.example');
+    vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'test-key');
+    vi.stubEnv('RESEND_API_KEY', 'test-key');
+    vi.stubEnv('RESEND_FROM_EMAIL', 'Meterwise <reports@example.com>');
+    const res = responseMock();
+    await leadsHandler({ method: 'POST', headers: {}, body: { email: 'person@example.com', reportUrl: 'ftp://localhost/?report=123e4567-e89b-12d3-a456-426614174000' } }, res);
+    expect(res.statusCode).toBe(400);
+  });
   it('rejects invalid report payloads before touching storage', async () => {
     vi.stubEnv('SUPABASE_URL', 'https://db.example');
     vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'test-key');
