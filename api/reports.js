@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 
 function reply(res, status, body) {
   res.statusCode = status;
@@ -7,6 +7,21 @@ function reply(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
+async function rateLimit(req) {
+  const { UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN } = process.env;
+  if (!UPSTASH_REDIS_REST_URL || !UPSTASH_REDIS_REST_TOKEN) throw new Error('Rate limiter is not configured.');
+  const ip = String(req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim();
+  const hash = createHash('sha256').update(ip).digest('hex');
+  const key = 'meterwise:reports:' + new Date().toISOString().slice(0, 10) + ':' + hash;
+  const response = await fetch(UPSTASH_REDIS_REST_URL + '/pipeline', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + UPSTASH_REDIS_REST_TOKEN, 'Content-Type': 'application/json' },
+    body: JSON.stringify([['INCR', key], ['EXPIRE', key, 172800]])
+  });
+  if (!response.ok) throw new Error('Rate limiter unavailable.');
+  const result = await response.json();
+  return Number(result?.[0]?.result || 0);
+}
 function config() {
   const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env;
   if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) throw new Error('Report storage is not configured.');
@@ -48,6 +63,10 @@ export default async function handler(req, res) {
   if (req.method === 'POST') {
     const body = typeof req.body === 'string' ? (() => { try { return JSON.parse(req.body); } catch { return null; } })() : req.body;
     if (!body || !validWorkloads(body.workloads)) return reply(res, 400, { error: 'Invalid report payload.' });
+    try {
+      const count = await rateLimit(req);
+      if (count > 20) return reply(res, 429, { error: 'Daily report creation limit reached.' });
+    } catch { return reply(res, 503, { error: 'Report sharing is temporarily unavailable.' }); }
     const id = randomUUID();
     const row = { id, workloads: sanitizeWorkloads(body.workloads), created_at: new Date().toISOString() };
     try {
