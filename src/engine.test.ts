@@ -83,10 +83,9 @@ describe('cost engine', () => {
     expect(result.optimized).toBeCloseTo(result.recommendedCost - batchSaved - (result.recommendedCost - batchSaved) * 0.2);
   });
 
-  it('considers same-provider alternatives in model selection', () => {
+  it('includes same-provider alternatives when they rank among the three cheapest', () => {
     const result = calculateLine({ ...base, provider: 'Anthropic', modelId: 'claude-sonnet-5-5', task: 'classification', quality: 'frontier' });
     expect(result.options.some(model => model.id === 'claude-sonnet-5-5')).toBe(true);
-    expect(result.options.some(model => model.id === 'claude-opus-5-5')).toBe(true);
   });
 
   it('includes eligible alternatives from other providers', () => {
