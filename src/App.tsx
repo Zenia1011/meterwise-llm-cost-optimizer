@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useState} from 'react'; import {models} from './data'; import {calculateLine,money} from './engine'; import type {Workload,Task,Quality} from './types'; import {extractionSchema,intakeSchema} from './validate';
-const fresh=():Workload=>({id:crypto.randomUUID(),provider:'OpenAI',modelId:'gpt-5.6-terra',requests:100000,inputTokens:1200,outputTokens:300,task:'chat',quality:'good',repeated:.3,batch:.2});
+const fresh=():Workload=>({id:crypto.randomUUID(),provider:'OpenAI',modelId:'gpt-5.6-terra',requests:100000,inputTokens:1200,outputTokens:300,task:'chat',quality:'good',repeated:.3,batch:.2,cacheHitRate:0});
 const tasks:Task[]=['chat','classification','summarisation','code','rag','agentic'];
 function App(){
  const [lines,setLines]=useState<Workload[]>(()=>{try{return JSON.parse(localStorage.getItem('meterwise-lines')||'null')||[fresh()]}catch{return [fresh()]}});
@@ -38,7 +38,7 @@ function App(){
       const provider=item.provider&&models.some(m=>m.provider===item.provider)?item.provider:fallback.provider;
       const candidates=models.filter(m=>m.provider===provider);
       const selected=candidates.find(m=>m.id===item.modelId)??candidates[0]??models[0];
-      return {...fallback,provider,modelId:selected.id,requests:item.requests??fallback.requests,inputTokens:item.inputTokens??fallback.inputTokens,outputTokens:item.outputTokens??fallback.outputTokens,task:item.task??fallback.task,quality:item.quality??fallback.quality,repeated:item.repeated??fallback.repeated,batch:item.batch??fallback.batch};
+      return {...fallback,provider,modelId:selected.id,requests:item.requests??fallback.requests,inputTokens:item.inputTokens??fallback.inputTokens,outputTokens:item.outputTokens??fallback.outputTokens,task:item.task??fallback.task,quality:item.quality??fallback.quality,repeated:item.repeated??fallback.repeated,batch:item.batch??fallback.batch,cacheHitRate:item.cacheHitRate??fallback.cacheHitRate};
      });
      setLines(drafts);
      const inferred=parsed.data.workloads.flatMap(x=>x.inferred);
@@ -91,7 +91,7 @@ function App(){
  <Field label="INPUT TOKENS / REQUEST"><input type="number" min="0" value={w.inputTokens} onChange={e=>patch(w.id,{inputTokens:+e.target.value})}/></Field>
  <Field label="OUTPUT TOKENS / REQUEST"><input type="number" min="0" value={w.outputTokens} onChange={e=>patch(w.id,{outputTokens:+e.target.value})}/></Field>
  <Field label="TASK TYPE"><select value={w.task} onChange={e=>patch(w.id,{task:e.target.value as Task})}>{tasks.map(t=><option value={t} key={t}>{t}</option>)}</select></Field>
- <Field label="QUALITY REQUIREMENT"><select value={w.quality} onChange={e=>patch(w.id,{quality:e.target.value as Quality})}><option value="frontier">Must stay frontier</option><option value="good">Good enough is fine</option><option value="cheapest">Cheapest that works</option></select></Field>\n <Field label="BATCH-ELIGIBLE TRAFFIC (%)"><input type="number" min="0" max="100" value={Math.round(w.batch*100)} onChange={e=>patch(w.id,{batch:Math.min(100,Math.max(0,+e.target.value))/100})}/></Field>\n <Field label="REPEATED PREFIX SHARE (%)"><input type="number" min="0" max="100" value={Math.round(w.repeated*100)} onChange={e=>patch(w.id,{repeated:Math.min(100,Math.max(0,+e.target.value))/100})}/></Field>
+ <Field label="QUALITY REQUIREMENT"><select value={w.quality} onChange={e=>patch(w.id,{quality:e.target.value as Quality})}><option value="frontier">Must stay frontier</option><option value="good">Good enough is fine</option><option value="cheapest">Cheapest that works</option></select></Field>\n <Field label="BATCH-ELIGIBLE TRAFFIC (%)"><input type="number" min="0" max="100" value={Math.round(w.batch*100)} onChange={e=>patch(w.id,{batch:Math.min(100,Math.max(0,+e.target.value))/100})}/></Field>\n <Field label="REPEATED PREFIX SHARE (%)"><input type="number" min="0" max="100" value={Math.round(w.repeated*100)} onChange={e=>patch(w.id,{repeated:Math.min(100,Math.max(0,+e.target.value))/100})}/></Field>\n <Field label="OBSERVED CACHE-HIT RATE (%)"><input type="number" min="0" max="100" value={Math.round(w.cacheHitRate*100)} onChange={e=>patch(w.id,{cacheHitRate:Math.min(100,Math.max(0,+e.target.value))/100})}/></Field>
  
  </div></article>)}
  {notice&&<div className="notice" role="status">{notice}</div>}
