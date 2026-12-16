@@ -13,12 +13,12 @@ Meterwise is a React + TypeScript prototype that estimates monthly text-token AP
 - Local browser persistence plus Supabase-backed share links when configured; shared records whitelist workload fields only.
 - Plain-English intake calls a rate-limited Vercel serverless endpoint for strict structured extraction when OpenAI and Upstash secrets are configured; manual/local fallback remains available.
 - Zod validation for shared workload payloads.
-- 32 automated tests across the cost engine (including task-specific tier filtering), input schemas and serverless API validation, plus TypeScript checks and production build.
+- 33 automated tests across the cost engine (including task-specific tier filtering), input schemas and serverless API validation, plus TypeScript checks and production build.
 
 ## Important limitations
 - Prices are dated standard text-token list rates checked on 2026-12-16, not a live provider quote or a full invoice estimate. Context-length bands, non-Groq cache writes/hits, region, modalities, tools and contract terms are not fully modelled. Batch discounts are applied only to supported Claude/Groq catalogue models and the declared eligible traffic share.
 - The recommendation tier is a provisional heuristic, not evidence that models are quality-equivalent. Run task-specific evaluations before switching.
-- The calculator estimates task-tier model selection, documented batch discounts for supported Claude/Groq models, and a clearly labelled 20% committed-capacity scenario applied sequentially. Prompt caching is calculated only for Groq GPT-OSS using an observed cache-hit rate supplied by the user; other providers' cache-write semantics remain unmodelled. Request routing remains unmodelled until an easy/hard traffic split and quality-validated routing candidate are provided.
+- The calculator estimates task-tier model selection, documented batch discounts for supported Claude/Groq models, and a clearly labelled 20% committed-capacity scenario applied sequentially. Prompt caching is calculated only for Groq GPT-OSS using an observed cache-hit rate supplied by the user; other providers' cache-write semantics remain unmodelled. Routing savings apply only to a user-entered traffic share explicitly marked as quality-validated for the cheapest task-tier model; no split is guessed.
 - AI intake requires the Vercel environment variables below and fails closed to local/manual input if unavailable.
 - Editable workloads are stored in browser localStorage. When Supabase is configured, share links store approved workload/model/volume fields server-side; anyone with the bearer link can view them.
 - Lead submission stores the email, optional company, role, spend band and report URL in a private Supabase table, then sends a confirmation via Resend when configured. Without the required secrets it returns an explicit unavailable message and does not claim success.
