@@ -18,10 +18,11 @@
 - Expanded the model catalogue to six providers, corrected Anthropic list rates, added DeepSeek off-peak pricing/cache handling and Groq GPT-OSS 20B, and removed the provider filter that hid same-provider alternatives.
 - Added report-specific Open Graph/Twitter metadata and SVG preview endpoints, plus API size/URL validation and regression tests.
 - Reconciled Anthropic rates against its current official rate card and documented provider-specific calculator limitations.
+- Added the customer interview guide so real conversations can be run and documented consistently.
 - Created the public GitHub repository and deployed the frontend to Vercel.
 
 **Validation completed:**
-- GitHub Actions CI: latest verified run passed ESLint, TypeScript, all 33 automated tests and production build. Earlier Day 1 local test count is retained as a historical result.
+- GitHub Actions CI: latest verified run passed ESLint, TypeScript, all 41 automated tests and production build. Earlier Day 1 local test count is retained as a historical result.
 - `npm run typecheck`: passed.
 - `npm run build`: passed.
 - Opened the deployed site in an incognito window and confirmed that it loads without a Vercel login.
