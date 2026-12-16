@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import reportsHandler from './reports.js';
 import leadsHandler from './leads.js';
+import shareHandler from './share.js';
+import ogHandler from './og.js';
 
 function responseMock() {
   return { statusCode: 200, headers: {}, body: null, setHeader(k, v) { this.headers[k] = v; }, end(v) { this.body = JSON.parse(v); } };
@@ -90,6 +92,30 @@ describe('serverless API validation and persistence', () => {
     expect(res.headers['Cache-Control']).toBe('no-store');
   });
 
+  it('renders dynamic Open Graph metadata for a sanitized report and redirects browsers', async () => {
+    vi.stubEnv('SUPABASE_URL', 'https://db.example');
+    vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'test-key');
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => [{ workloads: [{ provider: 'OpenAI', modelId: 'gpt-5.6-terra', requests: 1200 }, { provider: 'DeepSeek', modelId: 'deepseek-flash', requests: 800 }] }] })));
+    const res = responseMock();
+    await shareHandler({ method: 'GET', query: { report: '123e4567-e89b-12d3-a456-426614174000' } }, res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body).toContain('og:title');
+    expect(res.body).toContain('2 workloads');
+    expect(res.body).toContain('2,000 monthly requests');
+    expect(res.body).toContain('/api/og?report=');
+    expect(res.body).toContain('location.replace');
+  });
+
+  it('renders a report-specific SVG Open Graph image', async () => {
+    vi.stubEnv('SUPABASE_URL', 'https://db.example');
+    vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'test-key');
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => [{ workloads: [{ provider: 'DeepSeek', requests: 500 }] }] })));
+    const res = responseMock();
+    await ogHandler({ method: 'GET', query: { report: '123e4567-e89b-12d3-a456-426614174000' } }, res);
+    expect(res.statusCode).toBe(200);
+    expect(res.headers['Content-Type']).toContain('image/svg+xml');
+    expect(res.body).toContain('500 monthly requests');
+  });
   it('rejects malformed report IDs before querying the database', async () => {
     vi.stubEnv('SUPABASE_URL', 'https://db.example');
     vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'test-key');
